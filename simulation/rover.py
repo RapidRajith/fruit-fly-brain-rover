@@ -23,24 +23,26 @@ class Rover:
         self.y = y
         self.heading = heading
 
-        # Brain's estimated state (starts at local origin [0, 0, initial_heading])
+        # Brain's estimated state
         self.use_ground_truth = use_ground_truth
         self.est_heading = heading
         self.home_vector = HomeVector()
         self.mode = "EXPLORE"
 
-        # Sensor noise / drift parameters for Experiment E0
+        # Sensor noise / drift parameters
         self.gyro_bias = gyro_bias
         self.gyro_noise_std = gyro_noise_std
         self.speed_noise_std = speed_noise_std
         self._rng = random.Random(seed)
 
-        # Obstacle avoidance state.
+        # Obstacle avoidance state
         self.avoiding_obstacle = False
         self.homing_detour = False
         self.turn_direction = 1.0
         self.avoidance_steps = 0
         self.clear_steps = 0
+        self.detour_clear_steps = 0
+        self.required_detour_clear_steps = 8
 
         self.obstacle_threshold = 0.8
         self.clearance_threshold = 1.2
@@ -54,11 +56,11 @@ class Rover:
         self.avoidance_forward_threshold = 0.75
         self.required_clear_steps = 5
 
-        # Exploration heading restoration.
+        # Exploration heading restoration
         self.exploration_heading = self._belief_heading()
         self.restore_exploration_heading = False
 
-        # Recovery state.
+        # Recovery state
         self.recovering = False
         self.recovery_steps = 0
         self.max_recovery_steps = 30
@@ -68,12 +70,17 @@ class Rover:
         self.recovery_forward_steps = 0
         self.max_recovery_forward_steps = 5
 
-        # Progress tracking (using estimated displacement when ground truth is off).
+        # Progress & limit-cycle tracking
         self.last_position = self._belief_position()
         self.no_progress_steps = 0
         self.progress_epsilon = 0.001
 
-        # Near-home approach settings.
+        self.best_home_distance = float("inf")
+        self.homing_stagnation_steps = 0
+        self.max_homing_stagnation_steps = 60
+        self.locked_turn_steps = 0
+
+        # Near-home approach settings
         self.home_approach_radius = 0.6
         self.home_approach_threshold = 0.25
 
@@ -93,6 +100,9 @@ class Rover:
     def return_home(self):
         self.mode = "RETURN_HOME"
         self.restore_exploration_heading = False
+        self.best_home_distance = self._estimated_distance_home()
+        self.homing_stagnation_steps = 0
+        self.locked_turn_steps = 0
 
     def _distance_at_heading(self, world, world_heading):
         obstacle = world.front_obstacle(
@@ -100,34 +110,24 @@ class Rover:
             self.y,
             world_heading,
         )
-
         if obstacle is None:
             return world.max_sensor_range
-
         return obstacle["distance"]
 
     def _choose_turn_direction(self, world):
-        # Sensor rays are cast relative to the physical rover body in the simulator
-        left_heading = normalize_angle(
-            self.heading + math.radians(45)
-        )
-        right_heading = normalize_angle(
-            self.heading - math.radians(45)
-        )
+        if self.locked_turn_steps > 0:
+            return self.turn_direction
 
-        left_clearance = self._distance_at_heading(
-            world, left_heading
-        )
-        right_clearance = self._distance_at_heading(
-            world, right_heading
-        )
+        left_heading = normalize_angle(self.heading + math.radians(45))
+        right_heading = normalize_angle(self.heading - math.radians(45))
+
+        left_clearance = self._distance_at_heading(world, left_heading)
+        right_clearance = self._distance_at_heading(world, right_heading)
 
         if left_clearance > right_clearance:
             return 1.0
-
         if right_clearance > left_clearance:
             return -1.0
-
         return self.turn_direction
 
     def _home_heading(self) -> float:
@@ -136,37 +136,26 @@ class Rover:
         return self.home_vector.direction_home()
 
     def _home_sensor_heading(self) -> float:
-        """Convert the brain's desired home heading into the simulator ray angle."""
         if self.use_ground_truth:
             return self._home_heading()
-        # Relative turn angle from brain's current belief heading to its believed home direction
         relative_home_angle = normalize_angle(
             self._home_heading() - self.est_heading
         )
         return normalize_angle(self.heading + relative_home_angle)
 
     def _clear_toward_home(self, world):
-        distance = self._distance_at_heading(
-            world, self._home_sensor_heading()
-        )
+        distance = self._distance_at_heading(world, self._home_sensor_heading())
         return distance >= self.home_approach_threshold
 
     def _home_route_clear(self, world):
-        """Check whether the believed homeward route has enough clearance."""
-        distance = self._distance_at_heading(
-            world, self._home_sensor_heading()
-        )
+        distance = self._distance_at_heading(world, self._home_sensor_heading())
         return distance >= self.clearance_threshold
 
     def _integrate(self, command, dt):
-        # 1. Ground-truth kinematics (simulator physics only)
-        self.heading = normalize_angle(
-            self.heading + command.turn_rate * dt
-        )
+        self.heading = normalize_angle(self.heading + command.turn_rate * dt)
         self.x += command.speed * math.cos(self.heading) * dt
         self.y += command.speed * math.sin(self.heading) * dt
 
-        # 2. Noisy sensor measurements & path integration (what the brain sees)
         measured_turn_rate = (
             command.turn_rate
             + self.gyro_bias
@@ -189,15 +178,10 @@ class Rover:
         self.est_heading = normalize_angle(
             self.est_heading + measured_turn_rate * dt
         )
-        self.home_vector.update(
-            self.est_heading,
-            measured_speed,
-            dt,
-        )
+        self.home_vector.update(self.est_heading, measured_speed, dt)
 
     def _update_progress(self):
         current_position = self._belief_position()
-
         movement = math.hypot(
             current_position[0] - self.last_position[0],
             current_position[1] - self.last_position[1],
@@ -209,6 +193,17 @@ class Rover:
             self.no_progress_steps = 0
 
         self.last_position = current_position
+
+        if self.locked_turn_steps > 0:
+            self.locked_turn_steps -= 1
+
+        if self.mode == "RETURN_HOME":
+            dist_home = self._estimated_distance_home()
+            if dist_home < self.best_home_distance - 0.02:
+                self.best_home_distance = dist_home
+                self.homing_stagnation_steps = 0
+            else:
+                self.homing_stagnation_steps += 1
 
     def _execute(self, command, dt, obstacle):
         self._integrate(command, dt)
@@ -244,26 +239,36 @@ class Rover:
         belief_heading = self._belief_heading()
         distance_home = self._estimated_distance_home()
 
-        # Stop after believing it has reached home.
-        if (
-            self.mode == "RETURN_HOME"
-            and distance_home <= self.home_radius
-        ):
+        # Stop after reaching home
+        if self.mode == "RETURN_HOME" and distance_home <= self.home_radius:
             self._finish_recovery()
             self.homing_detour = False
             return None, MotionCommand(0.0, 0.0)
 
-        obstacle = world.front_obstacle(
-            self.x,
-            self.y,
-            self.heading,
-        )
-
+        obstacle = world.front_obstacle(self.x, self.y, self.heading)
         obstacle_distance = (
             obstacle["distance"]
             if obstacle is not None
             else world.max_sensor_range
         )
+
+        # --------------------------------------------------
+        # Break out of homing limit cycles (Task 1.7 fix).
+        # Flip preferred bypass side and hold it long enough to clear wide clusters.
+        # --------------------------------------------------
+        if (
+            self.mode == "RETURN_HOME"
+            and not self.recovering
+            and self.homing_stagnation_steps >= self.max_homing_stagnation_steps
+        ):
+            self.homing_stagnation_steps = 0
+            self.turn_direction = -self.turn_direction
+            self.locked_turn_steps = 60
+            self.homing_detour = True
+            self.detour_clear_steps = 0
+            self.avoiding_obstacle = True
+            self.avoidance_steps = 0
+            self.clear_steps = 0
 
         # --------------------------------------------------
         # Recovery state machine.
@@ -273,16 +278,9 @@ class Rover:
 
             if obstacle_distance >= self.recovery_clearance:
                 self.recovery_forward_steps += 1
+                command = MotionCommand(self.avoidance_forward_speed, 0.0)
 
-                command = MotionCommand(
-                    self.avoidance_forward_speed,
-                    0.0,
-                )
-
-                if (
-                    self.recovery_forward_steps
-                    >= self.max_recovery_forward_steps
-                ):
+                if self.recovery_forward_steps >= self.max_recovery_forward_steps:
                     self._finish_recovery()
 
                 return self._execute(command, dt, obstacle)
@@ -290,19 +288,11 @@ class Rover:
             self.recovery_forward_steps = 0
             self.recovery_turn_steps += 1
 
-            if (
-                self.recovery_turn_steps
-                >= self.max_recovery_turn_steps
-            ):
-                self.turn_direction = self._choose_turn_direction(
-                    world
-                )
+            if self.recovery_turn_steps >= self.max_recovery_turn_steps:
+                self.turn_direction = self._choose_turn_direction(world)
                 self.recovery_turn_steps = 0
 
-            command = MotionCommand(
-                0.0,
-                self.turn_direction * self.turn_rate,
-            )
+            command = MotionCommand(0.0, self.turn_direction * self.turn_rate)
             return self._execute(command, dt, obstacle)
 
         # --------------------------------------------------
@@ -323,17 +313,11 @@ class Rover:
             self.clear_steps = 0
 
             target_heading = self._home_heading()
-            heading_error = normalize_angle(
-                target_heading - belief_heading
-            )
+            heading_error = normalize_angle(target_heading - belief_heading)
 
             if abs(heading_error) > self.heading_tolerance:
                 command = MotionCommand(
-                    0.0,
-                    math.copysign(
-                        self.turn_rate,
-                        heading_error,
-                    ),
+                    0.0, math.copysign(self.turn_rate, heading_error)
                 )
             else:
                 command = MotionCommand(0.35, 0.0)
@@ -351,19 +335,15 @@ class Rover:
             self.avoidance_steps = 0
             self.clear_steps = 0
 
-            if (
-                self.mode == "EXPLORE"
-                and not self.restore_exploration_heading
-            ):
+            if self.mode == "EXPLORE" and not self.restore_exploration_heading:
                 self.exploration_heading = belief_heading
                 self.restore_exploration_heading = True
 
             if self.mode == "RETURN_HOME":
                 self.homing_detour = True
+                self.detour_clear_steps = 0
 
-            self.turn_direction = self._choose_turn_direction(
-                world
-            )
+            self.turn_direction = self._choose_turn_direction(world)
 
         # --------------------------------------------------
         # Active obstacle avoidance with clearance hysteresis.
@@ -373,20 +353,12 @@ class Rover:
 
             if self.avoidance_steps >= self.max_avoidance_steps:
                 self._start_recovery(world)
-
-                command = MotionCommand(
-                    0.0,
-                    self.turn_direction * self.turn_rate,
-                )
+                command = MotionCommand(0.0, self.turn_direction * self.turn_rate)
                 return self._execute(command, dt, obstacle)
 
             if obstacle_distance >= self.clearance_threshold:
                 self.clear_steps += 1
-
-                command = MotionCommand(
-                    self.avoidance_forward_speed,
-                    0.0,
-                )
+                command = MotionCommand(self.avoidance_forward_speed, 0.0)
 
                 if self.clear_steps >= self.required_clear_steps:
                     self.avoiding_obstacle = False
@@ -398,48 +370,36 @@ class Rover:
             self.clear_steps = 0
 
             if self.avoidance_steps <= self.avoidance_turn_steps:
-                command = MotionCommand(
-                    0.0,
-                    self.turn_direction * self.turn_rate,
-                )
-
-            elif (
-                obstacle_distance
-                >= self.avoidance_forward_threshold
-            ):
-                command = MotionCommand(
-                    self.avoidance_forward_speed,
-                    0.0,
-                )
-
+                command = MotionCommand(0.0, self.turn_direction * self.turn_rate)
+            elif obstacle_distance >= self.avoidance_forward_threshold:
+                command = MotionCommand(self.avoidance_forward_speed, 0.0)
             else:
-                command = MotionCommand(
-                    0.0,
-                    self.turn_direction * self.turn_rate,
-                )
+                command = MotionCommand(0.0, self.turn_direction * self.turn_rate)
 
             return self._execute(command, dt, obstacle)
 
         # --------------------------------------------------
-        # Persistent homing detour.
+        # Persistent homing detour with clearance hysteresis.
         # --------------------------------------------------
         if self.homing_detour and self.mode == "RETURN_HOME":
             if self._home_route_clear(world):
-                self.homing_detour = False
+                self.detour_clear_steps += 1
             else:
-                if (
-                    obstacle_distance
-                    >= self.avoidance_forward_threshold
-                ):
-                    command = MotionCommand(
-                        self.avoidance_forward_speed,
-                        0.0,
-                    )
+                self.detour_clear_steps = 0
+
+            if self.detour_clear_steps >= self.required_detour_clear_steps:
+                self.homing_detour = False
+                self.detour_clear_steps = 0
+            else:
+                detour_speed = (
+                    0.55
+                    if obstacle_distance >= self.clearance_threshold
+                    else self.avoidance_forward_speed
+                )
+                if obstacle_distance >= self.avoidance_forward_threshold:
+                    command = MotionCommand(detour_speed, 0.0)
                 else:
-                    command = MotionCommand(
-                        0.0,
-                        self.turn_direction * self.turn_rate,
-                    )
+                    command = MotionCommand(0.0, self.turn_direction * self.turn_rate)
 
                 return self._execute(command, dt, obstacle)
 
@@ -448,34 +408,22 @@ class Rover:
         # --------------------------------------------------
         if self.mode == "RETURN_HOME":
             target_heading = self._home_heading()
-            heading_error = normalize_angle(
-                target_heading - belief_heading
-            )
+            heading_error = normalize_angle(target_heading - belief_heading)
 
             if abs(heading_error) > self.heading_tolerance:
                 command = MotionCommand(
-                    0.0,
-                    math.copysign(
-                        self.turn_rate,
-                        heading_error,
-                    ),
+                    0.0, math.copysign(self.turn_rate, heading_error)
                 )
             else:
                 command = MotionCommand(0.7, 0.0)
-
         else:
             if self.restore_exploration_heading:
                 heading_error = normalize_angle(
                     self.exploration_heading - belief_heading
                 )
-
                 if abs(heading_error) > self.heading_tolerance:
                     command = MotionCommand(
-                        0.0,
-                        math.copysign(
-                            self.turn_rate,
-                            heading_error,
-                        ),
+                        0.0, math.copysign(self.turn_rate, heading_error)
                     )
                 else:
                     self.restore_exploration_heading = False
