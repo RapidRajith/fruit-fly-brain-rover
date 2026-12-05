@@ -13,10 +13,10 @@
   ],
   "scenarios_per_seed": 20,
   "total_scenarios": 200,
-  "home_arrivals": 198,
-  "home_arrival_rate_percent": 99.0,
-  "fully_passed_scenarios": 198,
-  "pass_rate_percent": 99.0,
+  "home_arrivals": 196,
+  "home_arrival_rate_percent": 98.0,
+  "fully_passed_scenarios": 196,
+  "pass_rate_percent": 98.0,
   "scenarios_with_collision": 0,
   "total_collision_steps": 0,
   "results": [
@@ -47,15 +47,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 350,
+      "arrival_025m": true,
+      "stopped_step": 265,
       "final_position_m": {
-        "x": -0.002,
+        "x": 0.019,
         "y": 0.019
       },
-      "final_heading_rad": -1.483,
-      "final_distance_m": 0.019,
-      "return_start_distance_m": 11.868,
-      "minimum_clearance_m": 0.589,
+      "estimated_position_m": {
+        "x": 0.019,
+        "y": 0.019
+      },
+      "final_heading_rad": -2.1,
+      "final_distance_m": 0.027,
+      "return_start_distance_m": 3.501,
+      "minimum_clearance_m": 0.461,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -77,15 +82,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 420,
+      "arrival_025m": true,
+      "stopped_step": 554,
       "final_position_m": {
-        "x": 0.039,
-        "y": 0.03
+        "x": 0.02,
+        "y": -0.008
       },
-      "final_heading_rad": -2.533,
-      "final_distance_m": 0.05,
-      "return_start_distance_m": 12.626,
-      "minimum_clearance_m": 0.606,
+      "estimated_position_m": {
+        "x": 0.02,
+        "y": -0.008
+      },
+      "final_heading_rad": 2.683,
+      "final_distance_m": 0.022,
+      "return_start_distance_m": 8.389,
+      "minimum_clearance_m": 0.465,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -122,15 +132,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 438,
+      "arrival_025m": true,
+      "stopped_step": 289,
       "final_position_m": {
-        "x": -0.027,
-        "y": -0.019
+        "x": -0.024,
+        "y": -0.017
+      },
+      "estimated_position_m": {
+        "x": -0.024,
+        "y": -0.017
       },
       "final_heading_rad": 0.617,
-      "final_distance_m": 0.033,
-      "return_start_distance_m": 13.425,
-      "minimum_clearance_m": 0.451,
+      "final_distance_m": 0.03,
+      "return_start_distance_m": 1.481,
+      "minimum_clearance_m": 0.416,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -172,15 +187,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 457,
+      "arrival_025m": true,
+      "stopped_step": 320,
       "final_position_m": {
-        "x": 0.017,
-        "y": 0.007
+        "x": 0.045,
+        "y": 0.011
       },
-      "final_heading_rad": -2.683,
-      "final_distance_m": 0.018,
-      "return_start_distance_m": 12.46,
-      "minimum_clearance_m": 0.582,
+      "estimated_position_m": {
+        "x": 0.045,
+        "y": 0.011
+      },
+      "final_heading_rad": -2.85,
+      "final_distance_m": 0.047,
+      "return_start_distance_m": 7.808,
+      "minimum_clearance_m": 0.49,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -212,15 +232,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 376,
+      "arrival_025m": true,
+      "stopped_step": 354,
       "final_position_m": {
-        "x": 0.028,
-        "y": -0.008
+        "x": 0.027,
+        "y": -0.001
       },
-      "final_heading_rad": 2.683,
-      "final_distance_m": 0.029,
-      "return_start_distance_m": 13.739,
-      "minimum_clearance_m": 0.615,
+      "estimated_position_m": {
+        "x": 0.027,
+        "y": -0.001
+      },
+      "final_heading_rad": 3.0,
+      "final_distance_m": 0.027,
+      "return_start_distance_m": 11.48,
+      "minimum_clearance_m": 0.558,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -242,8 +267,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -287,15 +317,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 358,
+      "arrival_025m": true,
+      "stopped_step": 298,
       "final_position_m": {
-        "x": -0.008,
-        "y": 0.015
+        "x": -0.022,
+        "y": 0.033
       },
-      "final_heading_rad": -1.333,
-      "final_distance_m": 0.017,
-      "return_start_distance_m": 12.344,
-      "minimum_clearance_m": 0.581,
+      "estimated_position_m": {
+        "x": -0.022,
+        "y": 0.033
+      },
+      "final_heading_rad": -1.2,
+      "final_distance_m": 0.04,
+      "return_start_distance_m": 1.668,
+      "minimum_clearance_m": 0.48,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -337,15 +372,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 321,
+      "arrival_025m": true,
+      "stopped_step": 311,
       "final_position_m": {
-        "x": -0.029,
-        "y": 0.027
+        "x": -0.017,
+        "y": -0.001
       },
-      "final_heading_rad": -0.583,
-      "final_distance_m": 0.04,
-      "return_start_distance_m": 10.005,
-      "minimum_clearance_m": 0.524,
+      "estimated_position_m": {
+        "x": -0.017,
+        "y": -0.001
+      },
+      "final_heading_rad": 0.167,
+      "final_distance_m": 0.017,
+      "return_start_distance_m": 2.893,
+      "minimum_clearance_m": 0.463,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -387,15 +427,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 265,
+      "arrival_025m": true,
+      "stopped_step": 306,
       "final_position_m": {
-        "x": -0.026,
-        "y": 0.012
+        "x": 0.027,
+        "y": 0.026
       },
-      "final_heading_rad": -0.283,
-      "final_distance_m": 0.029,
-      "return_start_distance_m": 6.102,
-      "minimum_clearance_m": 0.596,
+      "estimated_position_m": {
+        "x": 0.027,
+        "y": 0.026
+      },
+      "final_heading_rad": -2.4,
+      "final_distance_m": 0.037,
+      "return_start_distance_m": 5.777,
+      "minimum_clearance_m": 0.5,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -422,15 +467,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 407,
+      "arrival_025m": true,
+      "stopped_step": 351,
       "final_position_m": {
-        "x": 0.048,
-        "y": 0.008
+        "x": 0.042,
+        "y": 0.007
       },
-      "final_heading_rad": -2.983,
-      "final_distance_m": 0.048,
-      "return_start_distance_m": 13.248,
-      "minimum_clearance_m": 0.577,
+      "estimated_position_m": {
+        "x": 0.042,
+        "y": 0.007
+      },
+      "final_heading_rad": -3.0,
+      "final_distance_m": 0.043,
+      "return_start_distance_m": 10.668,
+      "minimum_clearance_m": 0.48,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -466,19 +516,24 @@
       ],
       "obstacle_count": 5,
       "collision_steps": 0,
-      "arrival": true,
-      "arrival_step": 316,
+      "arrival": false,
+      "arrival_025m": false,
+      "stopped_step": null,
       "final_position_m": {
-        "x": -0.004,
-        "y": 0.02
+        "x": 0.794,
+        "y": 1.437
       },
-      "final_heading_rad": -1.333,
-      "final_distance_m": 0.021,
-      "return_start_distance_m": 9.563,
-      "minimum_clearance_m": 0.588,
+      "estimated_position_m": {
+        "x": 0.794,
+        "y": 1.437
+      },
+      "final_heading_rad": 0.017,
+      "final_distance_m": 1.642,
+      "return_start_distance_m": 4.178,
+      "minimum_clearance_m": 0.445,
       "final_mode": "RETURN_HOME",
-      "avoiding_obstacle": false,
-      "avoidance_steps": 0
+      "avoiding_obstacle": true,
+      "avoidance_steps": 16
     },
     {
       "name": "Seed 7 - Generated 12",
@@ -497,8 +552,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -537,15 +597,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 323,
+      "arrival_025m": true,
+      "stopped_step": 340,
       "final_position_m": {
-        "x": -0.016,
-        "y": 0.044
+        "x": 0.006,
+        "y": 0.027
       },
-      "final_heading_rad": -1.183,
-      "final_distance_m": 0.046,
-      "return_start_distance_m": 10.039,
-      "minimum_clearance_m": 0.573,
+      "estimated_position_m": {
+        "x": 0.006,
+        "y": 0.027
+      },
+      "final_heading_rad": -1.783,
+      "final_distance_m": 0.027,
+      "return_start_distance_m": 2.484,
+      "minimum_clearance_m": 0.373,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -572,15 +637,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 384,
+      "arrival_025m": true,
+      "stopped_step": 399,
       "final_position_m": {
-        "x": 0.044,
-        "y": 0.014
+        "x": -0.021,
+        "y": 0.043
       },
-      "final_heading_rad": -2.683,
-      "final_distance_m": 0.046,
-      "return_start_distance_m": 14.315,
-      "minimum_clearance_m": 0.621,
+      "estimated_position_m": {
+        "x": -0.021,
+        "y": 0.043
+      },
+      "final_heading_rad": -1.05,
+      "final_distance_m": 0.048,
+      "return_start_distance_m": 12.276,
+      "minimum_clearance_m": 0.537,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -612,15 +682,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 341,
+      "arrival_025m": true,
+      "stopped_step": 359,
       "final_position_m": {
-        "x": 0.029,
-        "y": -0.037
+        "x": 0.022,
+        "y": -0.007
       },
-      "final_heading_rad": 2.233,
-      "final_distance_m": 0.048,
-      "return_start_distance_m": 11.365,
-      "minimum_clearance_m": 0.615,
+      "estimated_position_m": {
+        "x": 0.022,
+        "y": -0.007
+      },
+      "final_heading_rad": 2.833,
+      "final_distance_m": 0.023,
+      "return_start_distance_m": 8.491,
+      "minimum_clearance_m": 0.482,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -662,15 +737,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 306,
+      "arrival_025m": true,
+      "stopped_step": 220,
       "final_position_m": {
-        "x": -0.018,
-        "y": 0.029
+        "x": 0.026,
+        "y": 0.039
       },
-      "final_heading_rad": -0.883,
-      "final_distance_m": 0.034,
-      "return_start_distance_m": 8.842,
-      "minimum_clearance_m": 0.582,
+      "estimated_position_m": {
+        "x": 0.026,
+        "y": 0.039
+      },
+      "final_heading_rad": -2.233,
+      "final_distance_m": 0.047,
+      "return_start_distance_m": 2.367,
+      "minimum_clearance_m": 0.537,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -696,16 +776,21 @@
       ],
       "obstacle_count": 3,
       "collision_steps": 0,
-      "arrival": true,
-      "arrival_step": 360,
+      "arrival": false,
+      "arrival_025m": false,
+      "stopped_step": null,
       "final_position_m": {
-        "x": 0.016,
-        "y": 0.041
+        "x": 0.112,
+        "y": -0.247
       },
-      "final_heading_rad": -1.783,
-      "final_distance_m": 0.043,
-      "return_start_distance_m": 12.643,
-      "minimum_clearance_m": 0.603,
+      "estimated_position_m": {
+        "x": 0.112,
+        "y": -0.247
+      },
+      "final_heading_rad": 1.933,
+      "final_distance_m": 0.271,
+      "return_start_distance_m": 8.389,
+      "minimum_clearance_m": 0.465,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -737,15 +822,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 314,
+      "arrival_025m": true,
+      "stopped_step": 287,
       "final_position_m": {
-        "x": 0.001,
-        "y": 0.048
+        "x": 0.04,
+        "y": 0.018
       },
-      "final_heading_rad": -1.483,
-      "final_distance_m": 0.048,
-      "return_start_distance_m": 9.671,
-      "minimum_clearance_m": 0.586,
+      "estimated_position_m": {
+        "x": 0.04,
+        "y": 0.018
+      },
+      "final_heading_rad": -2.55,
+      "final_distance_m": 0.044,
+      "return_start_distance_m": 5.539,
+      "minimum_clearance_m": 0.515,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -772,15 +862,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 357,
+      "arrival_025m": true,
+      "stopped_step": 210,
       "final_position_m": {
-        "x": -0.0,
-        "y": 0.032
+        "x": 0.023,
+        "y": 0.03
       },
-      "final_heading_rad": -1.333,
-      "final_distance_m": 0.032,
-      "return_start_distance_m": 12.352,
-      "minimum_clearance_m": 0.612,
+      "estimated_position_m": {
+        "x": 0.023,
+        "y": 0.03
+      },
+      "final_heading_rad": -2.083,
+      "final_distance_m": 0.038,
+      "return_start_distance_m": 1.808,
+      "minimum_clearance_m": 0.486,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -822,15 +917,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 227,
+      "arrival_025m": true,
+      "stopped_step": 221,
       "final_position_m": {
-        "x": -0.026,
-        "y": 0.016
+        "x": 0.019,
+        "y": 0.01
       },
-      "final_heading_rad": -0.433,
-      "final_distance_m": 0.03,
-      "return_start_distance_m": 3.451,
-      "minimum_clearance_m": 0.55,
+      "estimated_position_m": {
+        "x": 0.019,
+        "y": 0.01
+      },
+      "final_heading_rad": -2.683,
+      "final_distance_m": 0.021,
+      "return_start_distance_m": 3.652,
+      "minimum_clearance_m": 0.494,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -857,15 +957,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 259,
+      "arrival_025m": true,
+      "stopped_step": 308,
       "final_position_m": {
-        "x": 0.001,
-        "y": 0.021
+        "x": 0.018,
+        "y": 0.003
       },
-      "final_heading_rad": -1.633,
-      "final_distance_m": 0.021,
-      "return_start_distance_m": 5.888,
-      "minimum_clearance_m": 0.615,
+      "estimated_position_m": {
+        "x": 0.018,
+        "y": 0.003
+      },
+      "final_heading_rad": 3.133,
+      "final_distance_m": 0.018,
+      "return_start_distance_m": 5.655,
+      "minimum_clearance_m": 0.461,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -887,8 +992,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -917,8 +1027,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -967,15 +1082,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 415,
+      "arrival_025m": true,
+      "stopped_step": 214,
       "final_position_m": {
-        "x": 0.024,
-        "y": 0.022
+        "x": 0.034,
+        "y": 0.02
       },
-      "final_heading_rad": -2.383,
-      "final_distance_m": 0.033,
-      "return_start_distance_m": 13.249,
-      "minimum_clearance_m": 0.613,
+      "estimated_position_m": {
+        "x": 0.034,
+        "y": 0.02
+      },
+      "final_heading_rad": -2.4,
+      "final_distance_m": 0.04,
+      "return_start_distance_m": 2.378,
+      "minimum_clearance_m": 0.58,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1017,15 +1137,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 302,
+      "arrival_025m": true,
+      "stopped_step": 201,
       "final_position_m": {
-        "x": -0.017,
-        "y": 0.01
+        "x": 0.022,
+        "y": 0.044
       },
-      "final_heading_rad": -0.583,
-      "final_distance_m": 0.02,
-      "return_start_distance_m": 8.511,
-      "minimum_clearance_m": 0.608,
+      "estimated_position_m": {
+        "x": 0.022,
+        "y": 0.044
+      },
+      "final_heading_rad": -2.083,
+      "final_distance_m": 0.05,
+      "return_start_distance_m": 1.656,
+      "minimum_clearance_m": 0.479,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1047,8 +1172,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -1097,15 +1227,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 383,
+      "arrival_025m": true,
+      "stopped_step": 227,
       "final_position_m": {
-        "x": 0.039,
-        "y": 0.024
+        "x": 0.018,
+        "y": 0.011
+      },
+      "estimated_position_m": {
+        "x": 0.018,
+        "y": 0.011
       },
       "final_heading_rad": -2.683,
-      "final_distance_m": 0.046,
-      "return_start_distance_m": 14.124,
-      "minimum_clearance_m": 0.59,
+      "final_distance_m": 0.021,
+      "return_start_distance_m": 3.026,
+      "minimum_clearance_m": 0.515,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1132,15 +1267,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 227,
+      "arrival_025m": true,
+      "stopped_step": 234,
       "final_position_m": {
-        "x": -0.01,
-        "y": -0.041
+        "x": 0.02,
+        "y": -0.002
       },
-      "final_heading_rad": 1.35,
-      "final_distance_m": 0.043,
-      "return_start_distance_m": 3.718,
-      "minimum_clearance_m": 0.563,
+      "estimated_position_m": {
+        "x": 0.02,
+        "y": -0.002
+      },
+      "final_heading_rad": 3.0,
+      "final_distance_m": 0.02,
+      "return_start_distance_m": 3.65,
+      "minimum_clearance_m": 0.493,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1177,15 +1317,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 392,
+      "arrival_025m": true,
+      "stopped_step": 287,
       "final_position_m": {
-        "x": 0.023,
-        "y": -0.018
+        "x": 0.025,
+        "y": -0.037
       },
-      "final_heading_rad": 2.533,
-      "final_distance_m": 0.029,
-      "return_start_distance_m": 14.125,
-      "minimum_clearance_m": 0.579,
+      "estimated_position_m": {
+        "x": 0.025,
+        "y": -0.037
+      },
+      "final_heading_rad": 2.1,
+      "final_distance_m": 0.045,
+      "return_start_distance_m": 4.961,
+      "minimum_clearance_m": 0.452,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1227,15 +1372,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 287,
+      "arrival_025m": true,
+      "stopped_step": 256,
       "final_position_m": {
-        "x": -0.039,
-        "y": 0.023
+        "x": 0.031,
+        "y": 0.021
       },
-      "final_heading_rad": -0.733,
-      "final_distance_m": 0.045,
-      "return_start_distance_m": 7.695,
-      "minimum_clearance_m": 0.593,
+      "estimated_position_m": {
+        "x": 0.031,
+        "y": 0.021
+      },
+      "final_heading_rad": -2.533,
+      "final_distance_m": 0.038,
+      "return_start_distance_m": 3.654,
+      "minimum_clearance_m": 0.532,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1267,15 +1417,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 351,
+      "arrival_025m": true,
+      "stopped_step": 260,
       "final_position_m": {
-        "x": 0.002,
-        "y": 0.017
+        "x": 0.017,
+        "y": 0.015
       },
-      "final_heading_rad": -1.633,
-      "final_distance_m": 0.017,
-      "return_start_distance_m": 11.919,
-      "minimum_clearance_m": 0.592,
+      "estimated_position_m": {
+        "x": 0.017,
+        "y": 0.015
+      },
+      "final_heading_rad": -2.533,
+      "final_distance_m": 0.023,
+      "return_start_distance_m": 2.97,
+      "minimum_clearance_m": 0.461,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1312,15 +1467,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 380,
+      "arrival_025m": true,
+      "stopped_step": 232,
       "final_position_m": {
-        "x": 0.013,
-        "y": -0.008
+        "x": 0.029,
+        "y": -0.01
       },
-      "final_heading_rad": 2.533,
-      "final_distance_m": 0.016,
-      "return_start_distance_m": 13.873,
-      "minimum_clearance_m": 0.61,
+      "estimated_position_m": {
+        "x": 0.029,
+        "y": -0.01
+      },
+      "final_heading_rad": 2.833,
+      "final_distance_m": 0.031,
+      "return_start_distance_m": 3.701,
+      "minimum_clearance_m": 0.459,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1362,15 +1522,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 415,
+      "arrival_025m": true,
+      "stopped_step": 240,
       "final_position_m": {
-        "x": -0.01,
-        "y": 0.028
+        "x": 0.045,
+        "y": 0.011
       },
-      "final_heading_rad": -1.183,
-      "final_distance_m": 0.03,
-      "return_start_distance_m": 11.299,
-      "minimum_clearance_m": 0.575,
+      "estimated_position_m": {
+        "x": 0.045,
+        "y": 0.011
+      },
+      "final_heading_rad": -2.833,
+      "final_distance_m": 0.046,
+      "return_start_distance_m": 3.548,
+      "minimum_clearance_m": 0.563,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1412,15 +1577,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 300,
+      "arrival_025m": true,
+      "stopped_step": 240,
       "final_position_m": {
-        "x": -0.026,
-        "y": 0.005
+        "x": 0.017,
+        "y": 0.024
       },
-      "final_heading_rad": -0.283,
-      "final_distance_m": 0.027,
-      "return_start_distance_m": 8.337,
-      "minimum_clearance_m": 0.578,
+      "estimated_position_m": {
+        "x": 0.017,
+        "y": 0.024
+      },
+      "final_heading_rad": -2.383,
+      "final_distance_m": 0.03,
+      "return_start_distance_m": 2.283,
+      "minimum_clearance_m": 0.498,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1442,8 +1612,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -1487,15 +1662,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 362,
+      "arrival_025m": true,
+      "stopped_step": 505,
       "final_position_m": {
-        "x": -0.005,
-        "y": -0.014
+        "x": -0.008,
+        "y": -0.015
       },
-      "final_heading_rad": 1.183,
-      "final_distance_m": 0.015,
-      "return_start_distance_m": 12.635,
-      "minimum_clearance_m": 0.574,
+      "estimated_position_m": {
+        "x": -0.008,
+        "y": -0.015
+      },
+      "final_heading_rad": 1.2,
+      "final_distance_m": 0.017,
+      "return_start_distance_m": 1.99,
+      "minimum_clearance_m": 0.463,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1516,19 +1696,24 @@
       ],
       "obstacle_count": 2,
       "collision_steps": 0,
-      "arrival": true,
-      "arrival_step": 445,
+      "arrival": false,
+      "arrival_025m": false,
+      "stopped_step": null,
       "final_position_m": {
-        "x": -0.022,
-        "y": -0.003
+        "x": -0.384,
+        "y": 0.237
       },
-      "final_heading_rad": 0.317,
-      "final_distance_m": 0.022,
-      "return_start_distance_m": 13.625,
-      "minimum_clearance_m": 0.395,
+      "estimated_position_m": {
+        "x": -0.384,
+        "y": 0.237
+      },
+      "final_heading_rad": -1.5,
+      "final_distance_m": 0.451,
+      "return_start_distance_m": 3.065,
+      "minimum_clearance_m": 0.335,
       "final_mode": "RETURN_HOME",
-      "avoiding_obstacle": false,
-      "avoidance_steps": 0
+      "avoiding_obstacle": true,
+      "avoidance_steps": 9
     },
     {
       "name": "Seed 21 - Generated 18",
@@ -1567,15 +1752,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 385,
+      "arrival_025m": true,
+      "stopped_step": 292,
       "final_position_m": {
-        "x": 0.03,
-        "y": -0.01
+        "x": 0.034,
+        "y": -0.017
       },
-      "final_heading_rad": 2.833,
-      "final_distance_m": 0.032,
-      "return_start_distance_m": 14.207,
-      "minimum_clearance_m": 0.635,
+      "estimated_position_m": {
+        "x": 0.034,
+        "y": -0.017
+      },
+      "final_heading_rad": 2.7,
+      "final_distance_m": 0.038,
+      "return_start_distance_m": 5.963,
+      "minimum_clearance_m": 0.556,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1607,15 +1797,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 290,
+      "arrival_025m": true,
+      "stopped_step": 212,
       "final_position_m": {
-        "x": 0.004,
-        "y": 0.041
+        "x": 0.029,
+        "y": 0.039
       },
-      "final_heading_rad": -1.483,
-      "final_distance_m": 0.041,
-      "return_start_distance_m": 7.835,
-      "minimum_clearance_m": 0.598,
+      "estimated_position_m": {
+        "x": 0.029,
+        "y": 0.039
+      },
+      "final_heading_rad": -2.383,
+      "final_distance_m": 0.049,
+      "return_start_distance_m": 2.945,
+      "minimum_clearance_m": 0.589,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1637,15 +1832,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 354,
+      "arrival_025m": true,
+      "stopped_step": 353,
       "final_position_m": {
-        "x": -0.004,
-        "y": 0.046
+        "x": 0.023,
+        "y": 0.038
       },
-      "final_heading_rad": -1.333,
-      "final_distance_m": 0.047,
-      "return_start_distance_m": 12.159,
-      "minimum_clearance_m": 0.588,
+      "estimated_position_m": {
+        "x": 0.023,
+        "y": 0.038
+      },
+      "final_heading_rad": -2.1,
+      "final_distance_m": 0.045,
+      "return_start_distance_m": 2.517,
+      "minimum_clearance_m": 0.48,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1667,15 +1867,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 384,
+      "arrival_025m": true,
+      "stopped_step": 390,
       "final_position_m": {
-        "x": 0.017,
-        "y": -0.017
+        "x": -0.005,
+        "y": -0.043
       },
-      "final_heading_rad": 2.55,
-      "final_distance_m": 0.024,
-      "return_start_distance_m": 14.225,
-      "minimum_clearance_m": 0.564,
+      "estimated_position_m": {
+        "x": -0.005,
+        "y": -0.043
+      },
+      "final_heading_rad": 1.35,
+      "final_distance_m": 0.044,
+      "return_start_distance_m": 11.465,
+      "minimum_clearance_m": 0.471,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1697,15 +1902,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 382,
+      "arrival_025m": true,
+      "stopped_step": 366,
       "final_position_m": {
-        "x": 0.044,
-        "y": 0.011
+        "x": 0.025,
+        "y": 0.003
       },
-      "final_heading_rad": -2.683,
-      "final_distance_m": 0.045,
-      "return_start_distance_m": 14.112,
-      "minimum_clearance_m": 0.618,
+      "estimated_position_m": {
+        "x": 0.025,
+        "y": 0.003
+      },
+      "final_heading_rad": -3.0,
+      "final_distance_m": 0.026,
+      "return_start_distance_m": 12.856,
+      "minimum_clearance_m": 0.53,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1747,15 +1957,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 365,
+      "arrival_025m": true,
+      "stopped_step": 357,
       "final_position_m": {
-        "x": 0.034,
-        "y": -0.03
+        "x": 0.03,
+        "y": -0.018
       },
-      "final_heading_rad": 2.383,
-      "final_distance_m": 0.045,
-      "return_start_distance_m": 13.061,
-      "minimum_clearance_m": 0.596,
+      "estimated_position_m": {
+        "x": 0.03,
+        "y": -0.018
+      },
+      "final_heading_rad": 2.55,
+      "final_distance_m": 0.035,
+      "return_start_distance_m": 3.803,
+      "minimum_clearance_m": 0.447,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1792,15 +2007,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 382,
+      "arrival_025m": true,
+      "stopped_step": 365,
       "final_position_m": {
-        "x": 0.035,
-        "y": -0.021
+        "x": 0.011,
+        "y": -0.047
       },
-      "final_heading_rad": 2.383,
-      "final_distance_m": 0.041,
-      "return_start_distance_m": 14.098,
-      "minimum_clearance_m": 0.667,
+      "estimated_position_m": {
+        "x": 0.011,
+        "y": -0.047
+      },
+      "final_heading_rad": 1.65,
+      "final_distance_m": 0.048,
+      "return_start_distance_m": 10.092,
+      "minimum_clearance_m": 0.569,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1827,15 +2047,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 316,
+      "arrival_025m": true,
+      "stopped_step": 318,
       "final_position_m": {
-        "x": -0.028,
-        "y": 0.026
+        "x": 0.043,
+        "y": -0.022
       },
-      "final_heading_rad": -0.883,
-      "final_distance_m": 0.038,
-      "return_start_distance_m": 9.618,
-      "minimum_clearance_m": 0.566,
+      "estimated_position_m": {
+        "x": 0.043,
+        "y": -0.022
+      },
+      "final_heading_rad": 2.833,
+      "final_distance_m": 0.048,
+      "return_start_distance_m": 4.953,
+      "minimum_clearance_m": 0.395,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1872,15 +2097,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 332,
+      "arrival_025m": true,
+      "stopped_step": 464,
       "final_position_m": {
-        "x": 0.024,
-        "y": -0.042
+        "x": 0.006,
+        "y": -0.016
       },
-      "final_heading_rad": 1.933,
-      "final_distance_m": 0.048,
-      "return_start_distance_m": 10.659,
-      "minimum_clearance_m": 0.609,
+      "estimated_position_m": {
+        "x": 0.006,
+        "y": -0.016
+      },
+      "final_heading_rad": 2.25,
+      "final_distance_m": 0.017,
+      "return_start_distance_m": 3.546,
+      "minimum_clearance_m": 0.526,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1917,15 +2147,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 358,
+      "arrival_025m": true,
+      "stopped_step": 208,
       "final_position_m": {
-        "x": -0.0,
-        "y": 0.035
+        "x": 0.006,
+        "y": 0.029
       },
-      "final_heading_rad": -1.333,
-      "final_distance_m": 0.035,
-      "return_start_distance_m": 12.389,
-      "minimum_clearance_m": 0.598,
+      "estimated_position_m": {
+        "x": 0.006,
+        "y": 0.029
+      },
+      "final_heading_rad": -1.783,
+      "final_distance_m": 0.03,
+      "return_start_distance_m": 2.127,
+      "minimum_clearance_m": 0.501,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1947,15 +2182,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 375,
+      "arrival_025m": true,
+      "stopped_step": 254,
       "final_position_m": {
-        "x": 0.015,
-        "y": 0.042
+        "x": 0.003,
+        "y": 0.023
       },
-      "final_heading_rad": -1.933,
-      "final_distance_m": 0.045,
-      "return_start_distance_m": 13.57,
-      "minimum_clearance_m": 0.601,
+      "estimated_position_m": {
+        "x": 0.003,
+        "y": 0.023
+      },
+      "final_heading_rad": -1.483,
+      "final_distance_m": 0.023,
+      "return_start_distance_m": 2.643,
+      "minimum_clearance_m": 0.479,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -1992,15 +2232,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 371,
+      "arrival_025m": true,
+      "stopped_step": 337,
       "final_position_m": {
-        "x": 0.031,
-        "y": -0.033
+        "x": 0.041,
+        "y": -0.018
       },
-      "final_heading_rad": 2.233,
-      "final_distance_m": 0.046,
-      "return_start_distance_m": 13.36,
-      "minimum_clearance_m": 0.634,
+      "estimated_position_m": {
+        "x": 0.041,
+        "y": -0.018
+      },
+      "final_heading_rad": 2.85,
+      "final_distance_m": 0.045,
+      "return_start_distance_m": 9.262,
+      "minimum_clearance_m": 0.541,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2042,8 +2287,13 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -2077,8 +2327,13 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -2122,15 +2377,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 203,
+      "arrival_025m": true,
+      "stopped_step": 221,
       "final_position_m": {
-        "x": -0.042,
-        "y": 0.009
+        "x": 0.044,
+        "y": 0.019
       },
-      "final_heading_rad": -0.133,
-      "final_distance_m": 0.043,
-      "return_start_distance_m": 1.966,
-      "minimum_clearance_m": 0.575,
+      "estimated_position_m": {
+        "x": 0.044,
+        "y": 0.019
+      },
+      "final_heading_rad": -2.833,
+      "final_distance_m": 0.048,
+      "return_start_distance_m": 3.839,
+      "minimum_clearance_m": 0.525,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2152,15 +2412,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 315,
+      "arrival_025m": true,
+      "stopped_step": 352,
       "final_position_m": {
-        "x": -0.023,
-        "y": 0.027
+        "x": 0.015,
+        "y": 0.014
       },
-      "final_heading_rad": -0.733,
-      "final_distance_m": 0.035,
-      "return_start_distance_m": 9.496,
-      "minimum_clearance_m": 0.594,
+      "estimated_position_m": {
+        "x": 0.015,
+        "y": 0.014
+      },
+      "final_heading_rad": -2.4,
+      "final_distance_m": 0.021,
+      "return_start_distance_m": 9.246,
+      "minimum_clearance_m": 0.543,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2187,15 +2452,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 319,
+      "arrival_025m": true,
+      "stopped_step": 353,
       "final_position_m": {
-        "x": -0.003,
-        "y": 0.016
+        "x": 0.019,
+        "y": 0.024
       },
-      "final_heading_rad": -1.333,
-      "final_distance_m": 0.016,
-      "return_start_distance_m": 9.757,
-      "minimum_clearance_m": 0.579,
+      "estimated_position_m": {
+        "x": 0.019,
+        "y": 0.024
+      },
+      "final_heading_rad": -2.25,
+      "final_distance_m": 0.031,
+      "return_start_distance_m": 2.825,
+      "minimum_clearance_m": 0.431,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2237,15 +2507,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 336,
+      "arrival_025m": true,
+      "stopped_step": 224,
       "final_position_m": {
-        "x": -0.008,
-        "y": 0.042
+        "x": 0.009,
+        "y": 0.023
       },
-      "final_heading_rad": -1.333,
-      "final_distance_m": 0.043,
-      "return_start_distance_m": 10.973,
-      "minimum_clearance_m": 0.623,
+      "estimated_position_m": {
+        "x": 0.009,
+        "y": 0.023
+      },
+      "final_heading_rad": -2.233,
+      "final_distance_m": 0.025,
+      "return_start_distance_m": 2.647,
+      "minimum_clearance_m": 0.565,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2282,14 +2557,19 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 357,
+      "arrival_025m": true,
+      "stopped_step": 212,
       "final_position_m": {
-        "x": -0.013,
-        "y": 0.035
+        "x": 0.0,
+        "y": 0.022
       },
-      "final_heading_rad": -1.033,
-      "final_distance_m": 0.037,
-      "return_start_distance_m": 12.323,
+      "estimated_position_m": {
+        "x": 0.0,
+        "y": 0.022
+      },
+      "final_heading_rad": -1.633,
+      "final_distance_m": 0.022,
+      "return_start_distance_m": 1.681,
       "minimum_clearance_m": 0.318,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
@@ -2327,15 +2607,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 365,
+      "arrival_025m": true,
+      "stopped_step": 327,
       "final_position_m": {
-        "x": 0.002,
-        "y": 0.045
+        "x": 0.023,
+        "y": 0.027
       },
-      "final_heading_rad": -1.633,
-      "final_distance_m": 0.045,
-      "return_start_distance_m": 12.891,
-      "minimum_clearance_m": 0.562,
+      "estimated_position_m": {
+        "x": 0.023,
+        "y": 0.027
+      },
+      "final_heading_rad": -2.25,
+      "final_distance_m": 0.035,
+      "return_start_distance_m": 5.513,
+      "minimum_clearance_m": 0.386,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2377,15 +2662,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 356,
+      "arrival_025m": true,
+      "stopped_step": 307,
       "final_position_m": {
-        "x": -0.008,
-        "y": 0.023
+        "x": -0.01,
+        "y": 0.032
       },
-      "final_heading_rad": -1.333,
-      "final_distance_m": 0.024,
-      "return_start_distance_m": 12.183,
-      "minimum_clearance_m": 0.562,
+      "estimated_position_m": {
+        "x": -0.01,
+        "y": 0.032
+      },
+      "final_heading_rad": -1.35,
+      "final_distance_m": 0.033,
+      "return_start_distance_m": 1.975,
+      "minimum_clearance_m": 0.548,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2427,15 +2717,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 379,
+      "arrival_025m": true,
+      "stopped_step": 354,
       "final_position_m": {
-        "x": 0.028,
-        "y": -0.013
+        "x": 0.042,
+        "y": -0.003
       },
-      "final_heading_rad": 2.533,
-      "final_distance_m": 0.031,
-      "return_start_distance_m": 13.86,
-      "minimum_clearance_m": 0.659,
+      "estimated_position_m": {
+        "x": 0.042,
+        "y": -0.003
+      },
+      "final_heading_rad": 3.0,
+      "final_distance_m": 0.042,
+      "return_start_distance_m": 12.03,
+      "minimum_clearance_m": 0.629,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2467,8 +2762,13 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -2506,16 +2806,21 @@
       ],
       "obstacle_count": 4,
       "collision_steps": 0,
-      "arrival": false,
-      "arrival_step": null,
+      "arrival": true,
+      "arrival_025m": true,
+      "stopped_step": 600,
       "final_position_m": {
-        "x": -0.109,
-        "y": 0.969
+        "x": 0.044,
+        "y": 0.022
       },
-      "final_heading_rad": -1.5,
-      "final_distance_m": 0.975,
-      "return_start_distance_m": 10.845,
-      "minimum_clearance_m": 0.476,
+      "estimated_position_m": {
+        "x": 0.044,
+        "y": 0.022
+      },
+      "final_heading_rad": -2.567,
+      "final_distance_m": 0.049,
+      "return_start_distance_m": 9.849,
+      "minimum_clearance_m": 0.508,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2557,15 +2862,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 359,
+      "arrival_025m": true,
+      "stopped_step": 309,
       "final_position_m": {
-        "x": 0.032,
-        "y": -0.017
+        "x": 0.037,
+        "y": -0.013
       },
-      "final_heading_rad": 2.683,
-      "final_distance_m": 0.036,
-      "return_start_distance_m": 12.469,
-      "minimum_clearance_m": 0.6,
+      "estimated_position_m": {
+        "x": 0.037,
+        "y": -0.013
+      },
+      "final_heading_rad": 2.85,
+      "final_distance_m": 0.039,
+      "return_start_distance_m": 7.427,
+      "minimum_clearance_m": 0.541,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2587,8 +2897,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -2617,15 +2932,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 262,
+      "arrival_025m": true,
+      "stopped_step": 415,
       "final_position_m": {
-        "x": -0.028,
-        "y": 0.025
+        "x": 0.03,
+        "y": 0.014
       },
-      "final_heading_rad": -0.583,
-      "final_distance_m": 0.038,
-      "return_start_distance_m": 5.904,
-      "minimum_clearance_m": 0.577,
+      "estimated_position_m": {
+        "x": 0.03,
+        "y": 0.014
+      },
+      "final_heading_rad": -2.7,
+      "final_distance_m": 0.033,
+      "return_start_distance_m": 5.196,
+      "minimum_clearance_m": 0.46,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2667,15 +2987,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 380,
+      "arrival_025m": true,
+      "stopped_step": 350,
       "final_position_m": {
-        "x": 0.027,
-        "y": -0.011
+        "x": 0.033,
+        "y": -0.008
       },
-      "final_heading_rad": 2.533,
-      "final_distance_m": 0.03,
-      "return_start_distance_m": 13.922,
-      "minimum_clearance_m": 0.67,
+      "estimated_position_m": {
+        "x": 0.033,
+        "y": -0.008
+      },
+      "final_heading_rad": 3.0,
+      "final_distance_m": 0.034,
+      "return_start_distance_m": 11.084,
+      "minimum_clearance_m": 0.529,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2707,15 +3032,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 261,
+      "arrival_025m": true,
+      "stopped_step": 226,
       "final_position_m": {
-        "x": -0.015,
-        "y": -0.011
+        "x": 0.027,
+        "y": 0.005
       },
-      "final_heading_rad": 0.3,
-      "final_distance_m": 0.018,
-      "return_start_distance_m": 5.642,
-      "minimum_clearance_m": 0.595,
+      "estimated_position_m": {
+        "x": 0.027,
+        "y": 0.005
+      },
+      "final_heading_rad": -2.833,
+      "final_distance_m": 0.027,
+      "return_start_distance_m": 2.56,
+      "minimum_clearance_m": 0.553,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2737,15 +3067,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 336,
+      "arrival_025m": true,
+      "stopped_step": 223,
       "final_position_m": {
-        "x": 0.002,
-        "y": 0.018
+        "x": 0.017,
+        "y": 0.008
       },
-      "final_heading_rad": -1.633,
-      "final_distance_m": 0.018,
-      "return_start_distance_m": 10.947,
-      "minimum_clearance_m": 0.582,
+      "estimated_position_m": {
+        "x": 0.017,
+        "y": 0.008
+      },
+      "final_heading_rad": -2.683,
+      "final_distance_m": 0.019,
+      "return_start_distance_m": 3.21,
+      "minimum_clearance_m": 0.538,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2787,15 +3122,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 311,
+      "arrival_025m": true,
+      "stopped_step": 311,
       "final_position_m": {
-        "x": -0.007,
-        "y": -0.035
+        "x": 0.037,
+        "y": -0.031
       },
-      "final_heading_rad": 1.333,
-      "final_distance_m": 0.036,
-      "return_start_distance_m": 9.229,
-      "minimum_clearance_m": 0.602,
+      "estimated_position_m": {
+        "x": 0.037,
+        "y": -0.031
+      },
+      "final_heading_rad": 2.383,
+      "final_distance_m": 0.048,
+      "return_start_distance_m": 3.429,
+      "minimum_clearance_m": 0.501,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2822,15 +3162,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 409,
+      "arrival_025m": true,
+      "stopped_step": 403,
       "final_position_m": {
-        "x": 0.023,
+        "x": 0.043,
         "y": 0.001
       },
-      "final_heading_rad": 3.133,
-      "final_distance_m": 0.023,
+      "estimated_position_m": {
+        "x": 0.043,
+        "y": 0.001
+      },
+      "final_heading_rad": 2.983,
+      "final_distance_m": 0.043,
       "return_start_distance_m": 15.0,
-      "minimum_clearance_m": 0.625,
+      "minimum_clearance_m": 0.644,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2852,8 +3197,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -2892,15 +3242,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 291,
+      "arrival_025m": true,
+      "stopped_step": 228,
       "final_position_m": {
-        "x": -0.013,
-        "y": 0.021
+        "x": 0.026,
+        "y": 0.034
       },
-      "final_heading_rad": -0.883,
-      "final_distance_m": 0.025,
-      "return_start_distance_m": 7.811,
-      "minimum_clearance_m": 0.602,
+      "estimated_position_m": {
+        "x": 0.026,
+        "y": 0.034
+      },
+      "final_heading_rad": -2.233,
+      "final_distance_m": 0.043,
+      "return_start_distance_m": 2.738,
+      "minimum_clearance_m": 0.482,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2932,15 +3287,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 387,
+      "arrival_025m": true,
+      "stopped_step": 376,
       "final_position_m": {
-        "x": 0.026,
-        "y": -0.003
+        "x": 0.039,
+        "y": -0.008
       },
-      "final_heading_rad": 2.983,
-      "final_distance_m": 0.026,
-      "return_start_distance_m": 14.338,
-      "minimum_clearance_m": 0.67,
+      "estimated_position_m": {
+        "x": 0.039,
+        "y": -0.008
+      },
+      "final_heading_rad": -3.133,
+      "final_distance_m": 0.04,
+      "return_start_distance_m": 13.643,
+      "minimum_clearance_m": 0.636,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -2967,15 +3327,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 387,
+      "arrival_025m": true,
+      "stopped_step": 376,
       "final_position_m": {
-        "x": 0.028,
-        "y": 0.007
+        "x": 0.039,
+        "y": 0.008
       },
-      "final_heading_rad": -2.983,
-      "final_distance_m": 0.029,
-      "return_start_distance_m": 14.391,
-      "minimum_clearance_m": 0.595,
+      "estimated_position_m": {
+        "x": 0.039,
+        "y": 0.008
+      },
+      "final_heading_rad": 3.133,
+      "final_distance_m": 0.04,
+      "return_start_distance_m": 13.643,
+      "minimum_clearance_m": 0.526,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3007,8 +3372,13 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -3042,15 +3412,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 375,
+      "arrival_025m": true,
+      "stopped_step": 346,
       "final_position_m": {
-        "x": 0.031,
-        "y": -0.026
+        "x": 0.04,
+        "y": -0.013
       },
-      "final_heading_rad": 2.383,
-      "final_distance_m": 0.04,
-      "return_start_distance_m": 13.599,
-      "minimum_clearance_m": 0.594,
+      "estimated_position_m": {
+        "x": 0.04,
+        "y": -0.013
+      },
+      "final_heading_rad": 2.85,
+      "final_distance_m": 0.042,
+      "return_start_distance_m": 10.069,
+      "minimum_clearance_m": 0.488,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3077,15 +3452,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 364,
+      "arrival_025m": true,
+      "stopped_step": 215,
       "final_position_m": {
-        "x": 0.002,
-        "y": 0.031
+        "x": 0.004,
+        "y": 0.03
       },
-      "final_heading_rad": -1.633,
-      "final_distance_m": 0.032,
-      "return_start_distance_m": 12.738,
-      "minimum_clearance_m": 0.608,
+      "estimated_position_m": {
+        "x": 0.004,
+        "y": 0.03
+      },
+      "final_heading_rad": -1.933,
+      "final_distance_m": 0.03,
+      "return_start_distance_m": 2.284,
+      "minimum_clearance_m": 0.509,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3117,15 +3497,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 370,
+      "arrival_025m": true,
+      "stopped_step": 299,
       "final_position_m": {
         "x": 0.012,
-        "y": 0.035
+        "y": 0.031
+      },
+      "estimated_position_m": {
+        "x": 0.012,
+        "y": 0.031
       },
       "final_heading_rad": -1.933,
-      "final_distance_m": 0.037,
-      "return_start_distance_m": 13.196,
-      "minimum_clearance_m": 0.574,
+      "final_distance_m": 0.033,
+      "return_start_distance_m": 2.844,
+      "minimum_clearance_m": 0.487,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3162,15 +3547,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 332,
+      "arrival_025m": true,
+      "stopped_step": 358,
       "final_position_m": {
-        "x": -0.01,
-        "y": 0.019
+        "x": 0.029,
+        "y": 0.02
       },
-      "final_heading_rad": -1.033,
-      "final_distance_m": 0.021,
-      "return_start_distance_m": 10.566,
-      "minimum_clearance_m": 0.599,
+      "estimated_position_m": {
+        "x": 0.029,
+        "y": 0.02
+      },
+      "final_heading_rad": -2.55,
+      "final_distance_m": 0.036,
+      "return_start_distance_m": 8.409,
+      "minimum_clearance_m": 0.467,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3202,15 +3592,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 383,
+      "arrival_025m": true,
+      "stopped_step": 356,
       "final_position_m": {
-        "x": 0.039,
-        "y": -0.024
+        "x": 0.03,
+        "y": -0.019
       },
-      "final_heading_rad": 2.683,
-      "final_distance_m": 0.046,
-      "return_start_distance_m": 14.124,
-      "minimum_clearance_m": 0.608,
+      "estimated_position_m": {
+        "x": 0.03,
+        "y": -0.019
+      },
+      "final_heading_rad": 2.7,
+      "final_distance_m": 0.036,
+      "return_start_distance_m": 10.889,
+      "minimum_clearance_m": 0.55,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3232,15 +3627,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 439,
+      "arrival_025m": true,
+      "stopped_step": 338,
       "final_position_m": {
-        "x": 0.015,
-        "y": 0.009
+        "x": 0.022,
+        "y": 0.015
       },
-      "final_heading_rad": -2.683,
-      "final_distance_m": 0.018,
-      "return_start_distance_m": 13.305,
-      "minimum_clearance_m": 0.575,
+      "estimated_position_m": {
+        "x": 0.022,
+        "y": 0.015
+      },
+      "final_heading_rad": -2.7,
+      "final_distance_m": 0.026,
+      "return_start_distance_m": 8.658,
+      "minimum_clearance_m": 0.515,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3282,15 +3682,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 370,
+      "arrival_025m": true,
+      "stopped_step": 269,
       "final_position_m": {
-        "x": 0.012,
-        "y": 0.035
+        "x": 0.022,
+        "y": 0.028
       },
-      "final_heading_rad": -1.933,
-      "final_distance_m": 0.037,
-      "return_start_distance_m": 13.196,
-      "minimum_clearance_m": 0.6,
+      "estimated_position_m": {
+        "x": 0.022,
+        "y": 0.028
+      },
+      "final_heading_rad": -2.233,
+      "final_distance_m": 0.036,
+      "return_start_distance_m": 2.804,
+      "minimum_clearance_m": 0.473,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3317,15 +3722,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 384,
+      "arrival_025m": true,
+      "stopped_step": 366,
       "final_position_m": {
-        "x": 0.023,
-        "y": -0.007
+        "x": 0.025,
+        "y": -0.003
       },
-      "final_heading_rad": 2.833,
-      "final_distance_m": 0.024,
-      "return_start_distance_m": 14.16,
-      "minimum_clearance_m": 0.63,
+      "estimated_position_m": {
+        "x": 0.025,
+        "y": -0.003
+      },
+      "final_heading_rad": 3.0,
+      "final_distance_m": 0.026,
+      "return_start_distance_m": 12.856,
+      "minimum_clearance_m": 0.54,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3357,8 +3767,13 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -3407,15 +3822,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 352,
+      "arrival_025m": true,
+      "stopped_step": 511,
       "final_position_m": {
-        "x": 0.02,
-        "y": 0.011
+        "x": 0.017,
+        "y": -0.009
       },
-      "final_heading_rad": -2.7,
-      "final_distance_m": 0.023,
-      "return_start_distance_m": 8.009,
-      "minimum_clearance_m": 0.617,
+      "estimated_position_m": {
+        "x": 0.017,
+        "y": -0.009
+      },
+      "final_heading_rad": 2.683,
+      "final_distance_m": 0.019,
+      "return_start_distance_m": 5.596,
+      "minimum_clearance_m": 0.501,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3437,15 +3857,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 385,
+      "arrival_025m": true,
+      "stopped_step": 403,
       "final_position_m": {
-        "x": 0.039,
-        "y": -0.01
+        "x": -0.021,
+        "y": -0.023
       },
-      "final_heading_rad": 2.683,
-      "final_distance_m": 0.04,
-      "return_start_distance_m": 14.305,
-      "minimum_clearance_m": 0.632,
+      "estimated_position_m": {
+        "x": -0.021,
+        "y": -0.023
+      },
+      "final_heading_rad": 0.6,
+      "final_distance_m": 0.031,
+      "return_start_distance_m": 12.28,
+      "minimum_clearance_m": 0.589,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3487,15 +3912,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 374,
+      "arrival_025m": true,
+      "stopped_step": 386,
       "final_position_m": {
-        "x": 0.008,
-        "y": 0.03
+        "x": 0.013,
+        "y": -0.028
       },
-      "final_heading_rad": -1.783,
+      "estimated_position_m": {
+        "x": 0.013,
+        "y": -0.028
+      },
+      "final_heading_rad": 2.1,
       "final_distance_m": 0.031,
-      "return_start_distance_m": 13.456,
-      "minimum_clearance_m": 0.615,
+      "return_start_distance_m": 3.772,
+      "minimum_clearance_m": 0.487,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3517,15 +3947,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 316,
+      "arrival_025m": true,
+      "stopped_step": 371,
       "final_position_m": {
-        "x": -0.034,
-        "y": 0.023
+        "x": 0.015,
+        "y": -0.021
       },
-      "final_heading_rad": -0.583,
-      "final_distance_m": 0.042,
-      "return_start_distance_m": 9.577,
-      "minimum_clearance_m": 0.564,
+      "estimated_position_m": {
+        "x": 0.015,
+        "y": -0.021
+      },
+      "final_heading_rad": 2.233,
+      "final_distance_m": 0.026,
+      "return_start_distance_m": 6.695,
+      "minimum_clearance_m": 0.463,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3562,15 +3997,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 373,
+      "arrival_025m": true,
+      "stopped_step": 246,
       "final_position_m": {
-        "x": 0.03,
-        "y": 0.038
+        "x": 0.042,
+        "y": 0.02
       },
-      "final_heading_rad": -2.233,
-      "final_distance_m": 0.048,
-      "return_start_distance_m": 13.451,
-      "minimum_clearance_m": 0.612,
+      "estimated_position_m": {
+        "x": 0.042,
+        "y": 0.02
+      },
+      "final_heading_rad": -2.683,
+      "final_distance_m": 0.047,
+      "return_start_distance_m": 3.367,
+      "minimum_clearance_m": 0.494,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3597,15 +4037,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 372,
+      "arrival_025m": true,
+      "stopped_step": 340,
       "final_position_m": {
-        "x": 0.021,
-        "y": -0.01
+        "x": 0.03,
+        "y": -0.009
       },
-      "final_heading_rad": 2.683,
-      "final_distance_m": 0.024,
-      "return_start_distance_m": 13.359,
-      "minimum_clearance_m": 0.628,
+      "estimated_position_m": {
+        "x": 0.03,
+        "y": -0.009
+      },
+      "final_heading_rad": 2.85,
+      "final_distance_m": 0.031,
+      "return_start_distance_m": 10.083,
+      "minimum_clearance_m": 0.545,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3632,15 +4077,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 378,
+      "arrival_025m": true,
+      "stopped_step": 666,
       "final_position_m": {
-        "x": 0.019,
-        "y": 0.03
+        "x": 0.034,
+        "y": 0.032
       },
-      "final_heading_rad": -2.233,
-      "final_distance_m": 0.035,
-      "return_start_distance_m": 13.728,
-      "minimum_clearance_m": 0.561,
+      "estimated_position_m": {
+        "x": 0.034,
+        "y": 0.032
+      },
+      "final_heading_rad": -2.383,
+      "final_distance_m": 0.047,
+      "return_start_distance_m": 2.804,
+      "minimum_clearance_m": 0.416,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3672,15 +4122,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 354,
+      "arrival_025m": true,
+      "stopped_step": 228,
       "final_position_m": {
-        "x": -0.011,
-        "y": 0.044
+        "x": 0.024,
+        "y": 0.036
       },
-      "final_heading_rad": -1.333,
-      "final_distance_m": 0.045,
-      "return_start_distance_m": 12.121,
-      "minimum_clearance_m": 0.619,
+      "estimated_position_m": {
+        "x": 0.024,
+        "y": 0.036
+      },
+      "final_heading_rad": -2.083,
+      "final_distance_m": 0.044,
+      "return_start_distance_m": 2.571,
+      "minimum_clearance_m": 0.515,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3707,8 +4162,13 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -3752,8 +4212,13 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -3782,15 +4247,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 349,
+      "arrival_025m": true,
+      "stopped_step": 296,
       "final_position_m": {
-        "x": 0.022,
-        "y": 0.039
+        "x": 0.034,
+        "y": 0.013
       },
-      "final_heading_rad": -1.933,
-      "final_distance_m": 0.045,
-      "return_start_distance_m": 11.911,
-      "minimum_clearance_m": 0.589,
+      "estimated_position_m": {
+        "x": 0.034,
+        "y": 0.013
+      },
+      "final_heading_rad": -2.85,
+      "final_distance_m": 0.037,
+      "return_start_distance_m": 6.12,
+      "minimum_clearance_m": 0.478,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3827,15 +4297,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 374,
+      "arrival_025m": true,
+      "stopped_step": 298,
       "final_position_m": {
-        "x": 0.012,
-        "y": 0.041
+        "x": 0.017,
+        "y": 0.03
       },
-      "final_heading_rad": -1.933,
-      "final_distance_m": 0.043,
-      "return_start_distance_m": 13.494,
-      "minimum_clearance_m": 0.62,
+      "estimated_position_m": {
+        "x": 0.017,
+        "y": 0.03
+      },
+      "final_heading_rad": -2.1,
+      "final_distance_m": 0.034,
+      "return_start_distance_m": 4.401,
+      "minimum_clearance_m": 0.536,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3877,15 +4352,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 354,
+      "arrival_025m": true,
+      "stopped_step": 558,
       "final_position_m": {
-        "x": 0.017,
-        "y": 0.008
+        "x": 0.042,
+        "y": -0.023
       },
-      "final_heading_rad": -2.85,
-      "final_distance_m": 0.019,
-      "return_start_distance_m": 12.133,
-      "minimum_clearance_m": 0.601,
+      "estimated_position_m": {
+        "x": 0.042,
+        "y": -0.023
+      },
+      "final_heading_rad": 2.833,
+      "final_distance_m": 0.048,
+      "return_start_distance_m": 8.404,
+      "minimum_clearance_m": 0.494,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3907,15 +4387,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 390,
+      "arrival_025m": true,
+      "stopped_step": 378,
       "final_position_m": {
-        "x": 0.034,
-        "y": -0.017
+        "x": -0.004,
+        "y": -0.045
       },
-      "final_heading_rad": 2.683,
-      "final_distance_m": 0.038,
-      "return_start_distance_m": 14.208,
-      "minimum_clearance_m": 0.588,
+      "estimated_position_m": {
+        "x": -0.004,
+        "y": -0.045
+      },
+      "final_heading_rad": 1.5,
+      "final_distance_m": 0.045,
+      "return_start_distance_m": 10.885,
+      "minimum_clearance_m": 0.518,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3937,15 +4422,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 357,
+      "arrival_025m": true,
+      "stopped_step": 212,
       "final_position_m": {
-        "x": -0.0,
-        "y": 0.032
+        "x": 0.016,
+        "y": 0.025
       },
-      "final_heading_rad": -1.333,
-      "final_distance_m": 0.032,
-      "return_start_distance_m": 12.352,
-      "minimum_clearance_m": 0.595,
+      "estimated_position_m": {
+        "x": 0.016,
+        "y": 0.025
+      },
+      "final_heading_rad": -2.233,
+      "final_distance_m": 0.03,
+      "return_start_distance_m": 2.491,
+      "minimum_clearance_m": 0.498,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -3977,15 +4467,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 356,
+      "arrival_025m": true,
+      "stopped_step": 271,
       "final_position_m": {
-        "x": -0.008,
-        "y": 0.04
+        "x": 0.012,
+        "y": 0.048
       },
-      "final_heading_rad": -1.333,
-      "final_distance_m": 0.041,
-      "return_start_distance_m": 12.222,
-      "minimum_clearance_m": 0.594,
+      "estimated_position_m": {
+        "x": 0.012,
+        "y": 0.048
+      },
+      "final_heading_rad": -1.8,
+      "final_distance_m": 0.049,
+      "return_start_distance_m": 2.727,
+      "minimum_clearance_m": 0.383,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4012,15 +4507,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 382,
+      "arrival_025m": true,
+      "stopped_step": 356,
       "final_position_m": {
-        "x": 0.019,
-        "y": 0.008
+        "x": 0.024,
+        "y": 0.006
       },
-      "final_heading_rad": -2.683,
-      "final_distance_m": 0.02,
-      "return_start_distance_m": 14.017,
-      "minimum_clearance_m": 0.649,
+      "estimated_position_m": {
+        "x": 0.024,
+        "y": 0.006
+      },
+      "final_heading_rad": -3.0,
+      "final_distance_m": 0.025,
+      "return_start_distance_m": 11.48,
+      "minimum_clearance_m": 0.538,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4042,8 +4542,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -4092,15 +4597,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 331,
+      "arrival_025m": true,
+      "stopped_step": 352,
       "final_position_m": {
-        "x": 0.001,
-        "y": -0.033
+        "x": 0.013,
+        "y": -0.014
       },
-      "final_heading_rad": 1.633,
-      "final_distance_m": 0.033,
-      "return_start_distance_m": 10.539,
-      "minimum_clearance_m": 0.588,
+      "estimated_position_m": {
+        "x": 0.013,
+        "y": -0.014
+      },
+      "final_heading_rad": 2.25,
+      "final_distance_m": 0.019,
+      "return_start_distance_m": 3.379,
+      "minimum_clearance_m": 0.418,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4137,15 +4647,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 290,
+      "arrival_025m": true,
+      "stopped_step": 203,
       "final_position_m": {
-        "x": -0.038,
-        "y": 0.017
+        "x": 0.03,
+        "y": 0.03
       },
-      "final_heading_rad": -0.433,
-      "final_distance_m": 0.042,
-      "return_start_distance_m": 7.758,
-      "minimum_clearance_m": 0.594,
+      "estimated_position_m": {
+        "x": 0.03,
+        "y": 0.03
+      },
+      "final_heading_rad": -2.533,
+      "final_distance_m": 0.043,
+      "return_start_distance_m": 2.718,
+      "minimum_clearance_m": 0.53,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4187,15 +4702,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 345,
+      "arrival_025m": true,
+      "stopped_step": 307,
       "final_position_m": {
-        "x": 0.029,
-        "y": 0.034
+        "x": 0.017,
+        "y": 0.025
       },
-      "final_heading_rad": -2.25,
-      "final_distance_m": 0.045,
-      "return_start_distance_m": 11.459,
-      "minimum_clearance_m": 0.628,
+      "estimated_position_m": {
+        "x": 0.017,
+        "y": 0.025
+      },
+      "final_heading_rad": -2.383,
+      "final_distance_m": 0.03,
+      "return_start_distance_m": 3.255,
+      "minimum_clearance_m": 0.463,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4217,15 +4737,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 389,
+      "arrival_025m": true,
+      "stopped_step": 387,
       "final_position_m": {
-        "x": 0.039,
-        "y": -0.002
+        "x": 0.048,
+        "y": -0.004
       },
-      "final_heading_rad": 3.133,
-      "final_distance_m": 0.039,
-      "return_start_distance_m": 14.493,
-      "minimum_clearance_m": 0.634,
+      "estimated_position_m": {
+        "x": 0.048,
+        "y": -0.004
+      },
+      "final_heading_rad": -3.133,
+      "final_distance_m": 0.048,
+      "return_start_distance_m": 14.424,
+      "minimum_clearance_m": 0.609,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4247,15 +4772,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 334,
+      "arrival_025m": true,
+      "stopped_step": 357,
       "final_position_m": {
-        "x": 0.001,
-        "y": 0.022
+        "x": 0.017,
+        "y": 0.013
       },
-      "final_heading_rad": -1.633,
-      "final_distance_m": 0.022,
-      "return_start_distance_m": 10.737,
-      "minimum_clearance_m": 0.584,
+      "estimated_position_m": {
+        "x": 0.017,
+        "y": 0.013
+      },
+      "final_heading_rad": -2.4,
+      "final_distance_m": 0.021,
+      "return_start_distance_m": 3.596,
+      "minimum_clearance_m": 0.432,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4282,15 +4812,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 387,
+      "arrival_025m": true,
+      "stopped_step": 369,
       "final_position_m": {
-        "x": 0.031,
-        "y": 0.006
+        "x": 0.021,
+        "y": 0.003
       },
-      "final_heading_rad": -2.983,
-      "final_distance_m": 0.031,
-      "return_start_distance_m": 14.345,
-      "minimum_clearance_m": 0.589,
+      "estimated_position_m": {
+        "x": 0.021,
+        "y": 0.003
+      },
+      "final_heading_rad": -3.0,
+      "final_distance_m": 0.021,
+      "return_start_distance_m": 13.063,
+      "minimum_clearance_m": 0.553,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4327,15 +4862,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 386,
+      "arrival_025m": true,
+      "stopped_step": 369,
       "final_position_m": {
-        "x": 0.048,
-        "y": 0.009
+        "x": 0.021,
+        "y": 0.003
       },
-      "final_heading_rad": -2.983,
-      "final_distance_m": 0.049,
-      "return_start_distance_m": 14.324,
-      "minimum_clearance_m": 0.622,
+      "estimated_position_m": {
+        "x": 0.021,
+        "y": 0.003
+      },
+      "final_heading_rad": -3.0,
+      "final_distance_m": 0.021,
+      "return_start_distance_m": 13.063,
+      "minimum_clearance_m": 0.573,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4377,15 +4917,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 309,
+      "arrival_025m": true,
+      "stopped_step": 210,
       "final_position_m": {
-        "x": -0.025,
-        "y": 0.01
+        "x": -0.006,
+        "y": 0.034
       },
-      "final_heading_rad": -0.433,
-      "final_distance_m": 0.027,
-      "return_start_distance_m": 9.051,
-      "minimum_clearance_m": 0.606,
+      "estimated_position_m": {
+        "x": -0.006,
+        "y": 0.034
+      },
+      "final_heading_rad": -1.633,
+      "final_distance_m": 0.035,
+      "return_start_distance_m": 1.751,
+      "minimum_clearance_m": 0.518,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4422,15 +4967,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 352,
+      "arrival_025m": true,
+      "stopped_step": 322,
       "final_position_m": {
-        "x": -0.036,
-        "y": 0.032
+        "x": -0.011,
+        "y": 0.036
       },
-      "final_heading_rad": -0.733,
-      "final_distance_m": 0.048,
-      "return_start_distance_m": 11.985,
-      "minimum_clearance_m": 0.563,
+      "estimated_position_m": {
+        "x": -0.011,
+        "y": 0.036
+      },
+      "final_heading_rad": -1.05,
+      "final_distance_m": 0.037,
+      "return_start_distance_m": 2.318,
+      "minimum_clearance_m": 0.501,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4467,15 +5017,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 329,
+      "arrival_025m": true,
+      "stopped_step": 214,
       "final_position_m": {
-        "x": -0.006,
-        "y": 0.039
+        "x": 0.024,
+        "y": 0.015
       },
-      "final_heading_rad": -1.333,
-      "final_distance_m": 0.039,
-      "return_start_distance_m": 10.441,
-      "minimum_clearance_m": 0.597,
+      "estimated_position_m": {
+        "x": 0.024,
+        "y": 0.015
+      },
+      "final_heading_rad": -2.533,
+      "final_distance_m": 0.029,
+      "return_start_distance_m": 2.661,
+      "minimum_clearance_m": 0.484,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4512,15 +5067,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 461,
+      "arrival_025m": true,
+      "stopped_step": 342,
       "final_position_m": {
-        "x": -0.017,
-        "y": 0.002
+        "x": 0.018,
+        "y": -0.017
       },
-      "final_heading_rad": -0.167,
-      "final_distance_m": 0.017,
-      "return_start_distance_m": 14.125,
-      "minimum_clearance_m": 0.541,
+      "estimated_position_m": {
+        "x": 0.018,
+        "y": -0.017
+      },
+      "final_heading_rad": 2.4,
+      "final_distance_m": 0.025,
+      "return_start_distance_m": 3.117,
+      "minimum_clearance_m": 0.446,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4547,15 +5107,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 290,
+      "arrival_025m": true,
+      "stopped_step": 220,
       "final_position_m": {
-        "x": -0.008,
+        "x": 0.023,
         "y": 0.019
       },
-      "final_heading_rad": -1.183,
-      "final_distance_m": 0.021,
-      "return_start_distance_m": 7.741,
-      "minimum_clearance_m": 0.586,
+      "estimated_position_m": {
+        "x": 0.023,
+        "y": 0.019
+      },
+      "final_heading_rad": -2.683,
+      "final_distance_m": 0.03,
+      "return_start_distance_m": 2.877,
+      "minimum_clearance_m": 0.543,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4582,15 +5147,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 384,
+      "arrival_025m": true,
+      "stopped_step": 376,
       "final_position_m": {
-        "x": 0.043,
-        "y": -0.006
+        "x": 0.039,
+        "y": -0.008
       },
-      "final_heading_rad": 2.833,
-      "final_distance_m": 0.044,
-      "return_start_distance_m": 14.288,
-      "minimum_clearance_m": 0.632,
+      "estimated_position_m": {
+        "x": 0.039,
+        "y": -0.008
+      },
+      "final_heading_rad": -3.133,
+      "final_distance_m": 0.04,
+      "return_start_distance_m": 13.643,
+      "minimum_clearance_m": 0.596,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4612,15 +5182,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 386,
+      "arrival_025m": true,
+      "stopped_step": 368,
       "final_position_m": {
-        "x": 0.023,
-        "y": -0.004
+        "x": 0.024,
+        "y": -0.006
       },
-      "final_heading_rad": 2.983,
-      "final_distance_m": 0.024,
-      "return_start_distance_m": 14.299,
-      "minimum_clearance_m": 0.602,
+      "estimated_position_m": {
+        "x": 0.024,
+        "y": -0.006
+      },
+      "final_heading_rad": -3.133,
+      "final_distance_m": 0.025,
+      "return_start_distance_m": 13.067,
+      "minimum_clearance_m": 0.544,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4657,15 +5232,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 490,
+      "arrival_025m": true,
+      "stopped_step": 554,
       "final_position_m": {
-        "x": 0.024,
-        "y": 0.004
+        "x": 0.019,
+        "y": -0.008
       },
-      "final_heading_rad": -2.833,
-      "final_distance_m": 0.024,
-      "return_start_distance_m": 12.512,
-      "minimum_clearance_m": 0.614,
+      "estimated_position_m": {
+        "x": 0.019,
+        "y": -0.008
+      },
+      "final_heading_rad": 2.683,
+      "final_distance_m": 0.021,
+      "return_start_distance_m": 8.389,
+      "minimum_clearance_m": 0.465,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4707,15 +5287,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 313,
+      "arrival_025m": true,
+      "stopped_step": 229,
       "final_position_m": {
-        "x": -0.035,
-        "y": 0.018
+        "x": 0.009,
+        "y": 0.041
       },
-      "final_heading_rad": -0.583,
-      "final_distance_m": 0.039,
-      "return_start_distance_m": 9.375,
-      "minimum_clearance_m": 0.58,
+      "estimated_position_m": {
+        "x": 0.009,
+        "y": 0.041
+      },
+      "final_heading_rad": -1.783,
+      "final_distance_m": 0.042,
+      "return_start_distance_m": 2.128,
+      "minimum_clearance_m": 0.49,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4742,15 +5327,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 387,
+      "arrival_025m": true,
+      "stopped_step": 376,
       "final_position_m": {
-        "x": 0.02,
-        "y": -0.005
+        "x": 0.039,
+        "y": -0.008
       },
-      "final_heading_rad": 2.983,
-      "final_distance_m": 0.021,
-      "return_start_distance_m": 14.332,
-      "minimum_clearance_m": 0.614,
+      "estimated_position_m": {
+        "x": 0.039,
+        "y": -0.008
+      },
+      "final_heading_rad": -3.133,
+      "final_distance_m": 0.04,
+      "return_start_distance_m": 13.643,
+      "minimum_clearance_m": 0.556,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4777,15 +5367,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 391,
+      "arrival_025m": true,
+      "stopped_step": 353,
       "final_position_m": {
-        "x": 0.04,
-        "y": 0.003
+        "x": 0.043,
+        "y": 0.004
+      },
+      "estimated_position_m": {
+        "x": 0.043,
+        "y": 0.004
       },
       "final_heading_rad": -3.0,
-      "final_distance_m": 0.04,
-      "return_start_distance_m": 13.098,
-      "minimum_clearance_m": 0.603,
+      "final_distance_m": 0.043,
+      "return_start_distance_m": 11.48,
+      "minimum_clearance_m": 0.528,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4822,15 +5417,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 345,
+      "arrival_025m": true,
+      "stopped_step": 288,
       "final_position_m": {
-        "x": 0.0,
-        "y": 0.04
+        "x": 0.011,
+        "y": 0.035
       },
-      "final_heading_rad": -1.633,
-      "final_distance_m": 0.04,
-      "return_start_distance_m": 11.419,
-      "minimum_clearance_m": 0.586,
+      "estimated_position_m": {
+        "x": 0.011,
+        "y": 0.035
+      },
+      "final_heading_rad": -2.1,
+      "final_distance_m": 0.037,
+      "return_start_distance_m": 3.493,
+      "minimum_clearance_m": 0.371,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4867,15 +5467,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 328,
+      "arrival_025m": true,
+      "stopped_step": 211,
       "final_position_m": {
-        "x": -0.007,
-        "y": 0.024
+        "x": 0.006,
+        "y": 0.04
       },
-      "final_heading_rad": -1.183,
-      "final_distance_m": 0.025,
-      "return_start_distance_m": 10.332,
-      "minimum_clearance_m": 0.581,
+      "estimated_position_m": {
+        "x": 0.006,
+        "y": 0.04
+      },
+      "final_heading_rad": -1.933,
+      "final_distance_m": 0.041,
+      "return_start_distance_m": 2.302,
+      "minimum_clearance_m": 0.545,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4917,15 +5522,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 442,
+      "arrival_025m": true,
+      "stopped_step": 350,
       "final_position_m": {
-        "x": -0.018,
-        "y": -0.002
+        "x": -0.015,
+        "y": -0.01
       },
-      "final_heading_rad": 0.317,
+      "estimated_position_m": {
+        "x": -0.015,
+        "y": -0.01
+      },
+      "final_heading_rad": 0.467,
       "final_distance_m": 0.018,
-      "return_start_distance_m": 13.112,
-      "minimum_clearance_m": 0.308,
+      "return_start_distance_m": 4.105,
+      "minimum_clearance_m": 0.3,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -4966,16 +5576,21 @@
       ],
       "obstacle_count": 6,
       "collision_steps": 0,
-      "arrival": true,
-      "arrival_step": 211,
+      "arrival": false,
+      "arrival_025m": false,
+      "stopped_step": null,
       "final_position_m": {
-        "x": -0.01,
-        "y": -0.018
+        "x": 3.254,
+        "y": 2.802
       },
-      "final_heading_rad": 1.333,
-      "final_distance_m": 0.021,
-      "return_start_distance_m": 2.464,
-      "minimum_clearance_m": 0.609,
+      "estimated_position_m": {
+        "x": 3.254,
+        "y": 2.802
+      },
+      "final_heading_rad": -1.766,
+      "final_distance_m": 4.294,
+      "return_start_distance_m": 3.918,
+      "minimum_clearance_m": 0.575,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -5002,8 +5617,13 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -5047,15 +5667,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 319,
+      "arrival_025m": true,
+      "stopped_step": 331,
       "final_position_m": {
-        "x": -0.035,
-        "y": 0.015
+        "x": -0.012,
+        "y": 0.012
       },
-      "final_heading_rad": -0.433,
-      "final_distance_m": 0.038,
-      "return_start_distance_m": 9.636,
-      "minimum_clearance_m": 0.608,
+      "estimated_position_m": {
+        "x": -0.012,
+        "y": 0.012
+      },
+      "final_heading_rad": -0.75,
+      "final_distance_m": 0.017,
+      "return_start_distance_m": 1.822,
+      "minimum_clearance_m": 0.507,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -5077,15 +5702,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 373,
+      "arrival_025m": true,
+      "stopped_step": 386,
       "final_position_m": {
-        "x": 0.02,
-        "y": 0.03
+        "x": -0.018,
+        "y": -0.03
       },
-      "final_heading_rad": -1.933,
-      "final_distance_m": 0.036,
-      "return_start_distance_m": 13.462,
-      "minimum_clearance_m": 0.582,
+      "estimated_position_m": {
+        "x": -0.018,
+        "y": -0.03
+      },
+      "final_heading_rad": 1.183,
+      "final_distance_m": 0.035,
+      "return_start_distance_m": 7.163,
+      "minimum_clearance_m": 0.434,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -5117,15 +5747,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 318,
+      "arrival_025m": true,
+      "stopped_step": 297,
       "final_position_m": {
-        "x": -0.025,
-        "y": 0.043
+        "x": 0.018,
+        "y": 0.019
       },
-      "final_heading_rad": -0.883,
-      "final_distance_m": 0.049,
-      "return_start_distance_m": 9.917,
-      "minimum_clearance_m": 0.586,
+      "estimated_position_m": {
+        "x": 0.018,
+        "y": 0.019
+      },
+      "final_heading_rad": -2.55,
+      "final_distance_m": 0.027,
+      "return_start_distance_m": 4.293,
+      "minimum_clearance_m": 0.518,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -5147,8 +5782,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -5177,8 +5817,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -5207,8 +5852,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -5242,8 +5892,13 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -5272,8 +5927,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -5302,8 +5962,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -5352,15 +6017,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 238,
+      "arrival_025m": true,
+      "stopped_step": 254,
       "final_position_m": {
-        "x": -0.015,
-        "y": 0.003
+        "x": 0.009,
+        "y": 0.02
       },
-      "final_heading_rad": -0.133,
-      "final_distance_m": 0.016,
-      "return_start_distance_m": 4.275,
-      "minimum_clearance_m": 0.592,
+      "estimated_position_m": {
+        "x": 0.009,
+        "y": 0.02
+      },
+      "final_heading_rad": -2.083,
+      "final_distance_m": 0.022,
+      "return_start_distance_m": 3.828,
+      "minimum_clearance_m": 0.532,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -5382,15 +6052,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 384,
+      "arrival_025m": true,
+      "stopped_step": 365,
       "final_position_m": {
-        "x": 0.016,
-        "y": -0.008
+        "x": 0.033,
+        "y": -0.002
       },
-      "final_heading_rad": 2.833,
-      "final_distance_m": 0.017,
-      "return_start_distance_m": 14.153,
-      "minimum_clearance_m": 0.596,
+      "estimated_position_m": {
+        "x": 0.033,
+        "y": -0.002
+      },
+      "final_heading_rad": 3.0,
+      "final_distance_m": 0.033,
+      "return_start_distance_m": 12.276,
+      "minimum_clearance_m": 0.507,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -5427,8 +6102,13 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 398,
+      "arrival_025m": true,
+      "stopped_step": 401,
       "final_position_m": {
+        "x": 0.044,
+        "y": 0.002
+      },
+      "estimated_position_m": {
         "x": 0.044,
         "y": 0.002
       },
@@ -5467,15 +6147,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 285,
+      "arrival_025m": true,
+      "stopped_step": 202,
       "final_position_m": {
-        "x": 0.006,
-        "y": -0.035
+        "x": 0.04,
+        "y": 0.012
       },
-      "final_heading_rad": 1.783,
-      "final_distance_m": 0.036,
-      "return_start_distance_m": 7.45,
-      "minimum_clearance_m": 0.583,
+      "estimated_position_m": {
+        "x": 0.04,
+        "y": 0.012
+      },
+      "final_heading_rad": -2.816,
+      "final_distance_m": 0.042,
+      "return_start_distance_m": 2.241,
+      "minimum_clearance_m": 0.578,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -5497,8 +6182,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 398,
+      "arrival_025m": true,
+      "stopped_step": 401,
       "final_position_m": {
+        "x": 0.044,
+        "y": -0.003
+      },
+      "estimated_position_m": {
         "x": 0.044,
         "y": -0.003
       },
@@ -5547,15 +6237,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 399,
+      "arrival_025m": true,
+      "stopped_step": 401,
       "final_position_m": {
         "x": 0.044,
-        "y": 0.002
+        "y": -0.003
       },
-      "final_heading_rad": 3.133,
+      "estimated_position_m": {
+        "x": 0.044,
+        "y": -0.003
+      },
+      "final_heading_rad": -3.0,
       "final_distance_m": 0.044,
       "return_start_distance_m": 15.0,
-      "minimum_clearance_m": 0.598,
+      "minimum_clearance_m": 0.613,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -5582,8 +6277,13 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -5612,15 +6312,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 365,
+      "arrival_025m": true,
+      "stopped_step": 295,
       "final_position_m": {
-        "x": 0.003,
-        "y": 0.018
+        "x": 0.014,
+        "y": 0.006
       },
-      "final_heading_rad": -1.933,
-      "final_distance_m": 0.018,
-      "return_start_distance_m": 11.752,
-      "minimum_clearance_m": 0.614,
+      "estimated_position_m": {
+        "x": 0.014,
+        "y": 0.006
+      },
+      "final_heading_rad": -2.7,
+      "final_distance_m": 0.015,
+      "return_start_distance_m": 6.105,
+      "minimum_clearance_m": 0.519,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -5647,15 +6352,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 320,
+      "arrival_025m": true,
+      "stopped_step": 356,
       "final_position_m": {
-        "x": -0.007,
-        "y": 0.014
+        "x": 0.018,
+        "y": 0.004
       },
-      "final_heading_rad": -1.183,
-      "final_distance_m": 0.016,
-      "return_start_distance_m": 9.718,
-      "minimum_clearance_m": 0.566,
+      "estimated_position_m": {
+        "x": 0.018,
+        "y": 0.004
+      },
+      "final_heading_rad": -2.85,
+      "final_distance_m": 0.018,
+      "return_start_distance_m": 11.693,
+      "minimum_clearance_m": 0.593,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -5677,8 +6387,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -5712,8 +6427,13 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -5762,15 +6482,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 232,
+      "arrival_025m": true,
+      "stopped_step": 672,
       "final_position_m": {
-        "x": -0.016,
-        "y": -0.002
+        "x": 0.033,
+        "y": -0.018
       },
-      "final_heading_rad": 0.167,
-      "final_distance_m": 0.016,
-      "return_start_distance_m": 3.718,
-      "minimum_clearance_m": 0.593,
+      "estimated_position_m": {
+        "x": 0.033,
+        "y": -0.018
+      },
+      "final_heading_rad": 2.533,
+      "final_distance_m": 0.037,
+      "return_start_distance_m": 5.634,
+      "minimum_clearance_m": 0.471,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -5792,8 +6517,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -5832,15 +6562,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 357,
+      "arrival_025m": true,
+      "stopped_step": 210,
       "final_position_m": {
-        "x": -0.0,
-        "y": 0.032
+        "x": 0.009,
+        "y": 0.017
       },
-      "final_heading_rad": -1.333,
-      "final_distance_m": 0.032,
-      "return_start_distance_m": 12.352,
-      "minimum_clearance_m": 0.581,
+      "estimated_position_m": {
+        "x": 0.009,
+        "y": 0.017
+      },
+      "final_heading_rad": -1.933,
+      "final_distance_m": 0.019,
+      "return_start_distance_m": 2.309,
+      "minimum_clearance_m": 0.47,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -5882,15 +6617,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 289,
+      "arrival_025m": true,
+      "stopped_step": 214,
       "final_position_m": {
-        "x": -0.033,
-        "y": -0.016
+        "x": 0.017,
+        "y": -0.005
       },
-      "final_heading_rad": 0.45,
-      "final_distance_m": 0.037,
-      "return_start_distance_m": 7.611,
-      "minimum_clearance_m": 0.61,
+      "estimated_position_m": {
+        "x": 0.017,
+        "y": -0.005
+      },
+      "final_heading_rad": -3.1,
+      "final_distance_m": 0.018,
+      "return_start_distance_m": 1.956,
+      "minimum_clearance_m": 0.59,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -5912,8 +6652,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -5952,15 +6697,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 373,
+      "arrival_025m": true,
+      "stopped_step": 339,
       "final_position_m": {
-        "x": 0.027,
-        "y": -0.024
+        "x": 0.041,
+        "y": -0.02
       },
-      "final_heading_rad": 2.233,
-      "final_distance_m": 0.036,
-      "return_start_distance_m": 13.478,
-      "minimum_clearance_m": 0.631,
+      "estimated_position_m": {
+        "x": 0.041,
+        "y": -0.02
+      },
+      "final_heading_rad": 2.7,
+      "final_distance_m": 0.046,
+      "return_start_distance_m": 9.266,
+      "minimum_clearance_m": 0.543,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -5992,15 +6742,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 386,
+      "arrival_025m": true,
+      "stopped_step": 345,
       "final_position_m": {
-        "x": 0.041,
-        "y": -0.007
+        "x": 0.034,
+        "y": -0.005
       },
-      "final_heading_rad": 2.833,
-      "final_distance_m": 0.041,
-      "return_start_distance_m": 14.412,
-      "minimum_clearance_m": 0.606,
+      "estimated_position_m": {
+        "x": 0.034,
+        "y": -0.005
+      },
+      "final_heading_rad": 3.0,
+      "final_distance_m": 0.034,
+      "return_start_distance_m": 10.125,
+      "minimum_clearance_m": 0.513,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6042,15 +6797,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 384,
+      "arrival_025m": true,
+      "stopped_step": 403,
       "final_position_m": {
-        "x": 0.044,
-        "y": -0.014
+        "x": -0.021,
+        "y": -0.023
       },
-      "final_heading_rad": 2.683,
-      "final_distance_m": 0.046,
-      "return_start_distance_m": 14.315,
-      "minimum_clearance_m": 0.67,
+      "estimated_position_m": {
+        "x": -0.021,
+        "y": -0.023
+      },
+      "final_heading_rad": 0.6,
+      "final_distance_m": 0.031,
+      "return_start_distance_m": 12.28,
+      "minimum_clearance_m": 0.629,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6092,15 +6852,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 467,
+      "arrival_025m": true,
+      "stopped_step": 648,
       "final_position_m": {
-        "x": 0.039,
-        "y": 0.018
+        "x": 0.038,
+        "y": 0.02
       },
-      "final_heading_rad": -2.533,
-      "final_distance_m": 0.043,
-      "return_start_distance_m": 12.687,
-      "minimum_clearance_m": 0.567,
+      "estimated_position_m": {
+        "x": 0.038,
+        "y": 0.02
+      },
+      "final_heading_rad": -2.85,
+      "final_distance_m": 0.042,
+      "return_start_distance_m": 6.957,
+      "minimum_clearance_m": 0.509,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6142,15 +6907,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 323,
+      "arrival_025m": true,
+      "stopped_step": 355,
       "final_position_m": {
-        "x": -0.035,
-        "y": 0.033
+        "x": 0.009,
+        "y": 0.026
       },
-      "final_heading_rad": -0.733,
-      "final_distance_m": 0.048,
-      "return_start_distance_m": 10.078,
-      "minimum_clearance_m": 0.547,
+      "estimated_position_m": {
+        "x": 0.009,
+        "y": 0.026
+      },
+      "final_heading_rad": -1.8,
+      "final_distance_m": 0.027,
+      "return_start_distance_m": 2.156,
+      "minimum_clearance_m": 0.454,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6177,15 +6947,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 360,
+      "arrival_025m": true,
+      "stopped_step": 236,
       "final_position_m": {
-        "x": 0.023,
-        "y": -0.027
+        "x": 0.029,
+        "y": -0.01
       },
-      "final_heading_rad": 2.233,
-      "final_distance_m": 0.036,
-      "return_start_distance_m": 12.543,
-      "minimum_clearance_m": 0.629,
+      "estimated_position_m": {
+        "x": 0.029,
+        "y": -0.01
+      },
+      "final_heading_rad": 2.833,
+      "final_distance_m": 0.03,
+      "return_start_distance_m": 3.402,
+      "minimum_clearance_m": 0.617,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6222,15 +6997,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 313,
+      "arrival_025m": true,
+      "stopped_step": 230,
       "final_position_m": {
-        "x": -0.004,
-        "y": 0.025
+        "x": 0.019,
+        "y": 0.021
       },
-      "final_heading_rad": -1.483,
-      "final_distance_m": 0.025,
-      "return_start_distance_m": 9.242,
-      "minimum_clearance_m": 0.592,
+      "estimated_position_m": {
+        "x": 0.019,
+        "y": 0.021
+      },
+      "final_heading_rad": -2.233,
+      "final_distance_m": 0.028,
+      "return_start_distance_m": 2.209,
+      "minimum_clearance_m": 0.582,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6262,15 +7042,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 313,
+      "arrival_025m": true,
+      "stopped_step": 211,
       "final_position_m": {
-        "x": -0.043,
-        "y": -0.016
+        "x": 0.014,
+        "y": -0.01
       },
-      "final_heading_rad": 0.15,
-      "final_distance_m": 0.046,
-      "return_start_distance_m": 9.306,
-      "minimum_clearance_m": 0.611,
+      "estimated_position_m": {
+        "x": 0.014,
+        "y": -0.01
+      },
+      "final_heading_rad": 2.4,
+      "final_distance_m": 0.017,
+      "return_start_distance_m": 1.974,
+      "minimum_clearance_m": 0.524,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6302,15 +7087,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 456,
+      "arrival_025m": true,
+      "stopped_step": 346,
       "final_position_m": {
-        "x": 0.045,
-        "y": 0.019
+        "x": 0.034,
+        "y": 0.021
       },
-      "final_heading_rad": -2.717,
-      "final_distance_m": 0.049,
-      "return_start_distance_m": 12.662,
-      "minimum_clearance_m": 0.608,
+      "estimated_position_m": {
+        "x": 0.034,
+        "y": 0.021
+      },
+      "final_heading_rad": -2.7,
+      "final_distance_m": 0.039,
+      "return_start_distance_m": 10.083,
+      "minimum_clearance_m": 0.525,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6337,8 +7127,13 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -6367,15 +7162,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 371,
+      "arrival_025m": true,
+      "stopped_step": 540,
       "final_position_m": {
-        "x": 0.007,
-        "y": 0.02
+        "x": -0.001,
+        "y": 0.023
       },
-      "final_heading_rad": -1.933,
-      "final_distance_m": 0.021,
-      "return_start_distance_m": 13.271,
-      "minimum_clearance_m": 0.597,
+      "estimated_position_m": {
+        "x": -0.001,
+        "y": 0.023
+      },
+      "final_heading_rad": -1.5,
+      "final_distance_m": 0.023,
+      "return_start_distance_m": 5.048,
+      "minimum_clearance_m": 0.5,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6397,8 +7197,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -6427,15 +7232,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 371,
+      "arrival_025m": true,
+      "stopped_step": 339,
       "final_position_m": {
-        "x": 0.042,
-        "y": 0.021
+        "x": 0.037,
+        "y": 0.012
       },
-      "final_heading_rad": -2.683,
-      "final_distance_m": 0.047,
-      "return_start_distance_m": 13.346,
-      "minimum_clearance_m": 0.612,
+      "estimated_position_m": {
+        "x": 0.037,
+        "y": 0.012
+      },
+      "final_heading_rad": -2.85,
+      "final_distance_m": 0.039,
+      "return_start_distance_m": 9.487,
+      "minimum_clearance_m": 0.544,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6472,15 +7282,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 205,
+      "arrival_025m": true,
+      "stopped_step": 346,
       "final_position_m": {
-        "x": -0.025,
-        "y": -0.007
+        "x": 0.019,
+        "y": 0.006
       },
-      "final_heading_rad": 0.317,
-      "final_distance_m": 0.026,
-      "return_start_distance_m": 1.841,
-      "minimum_clearance_m": 0.575,
+      "estimated_position_m": {
+        "x": 0.019,
+        "y": 0.006
+      },
+      "final_heading_rad": -3.0,
+      "final_distance_m": 0.02,
+      "return_start_distance_m": 10.678,
+      "minimum_clearance_m": 0.454,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6517,15 +7332,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 386,
+      "arrival_025m": true,
+      "stopped_step": 368,
       "final_position_m": {
-        "x": 0.023,
-        "y": -0.004
+        "x": 0.024,
+        "y": -0.006
       },
-      "final_heading_rad": 2.983,
-      "final_distance_m": 0.024,
-      "return_start_distance_m": 14.299,
-      "minimum_clearance_m": 0.655,
+      "estimated_position_m": {
+        "x": 0.024,
+        "y": -0.006
+      },
+      "final_heading_rad": -3.133,
+      "final_distance_m": 0.025,
+      "return_start_distance_m": 13.067,
+      "minimum_clearance_m": 0.614,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6552,15 +7372,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 366,
+      "arrival_025m": true,
+      "stopped_step": 238,
       "final_position_m": {
-        "x": 0.012,
-        "y": 0.016
+        "x": 0.016,
+        "y": 0.012
       },
-      "final_heading_rad": -1.933,
+      "estimated_position_m": {
+        "x": 0.016,
+        "y": 0.012
+      },
+      "final_heading_rad": -2.833,
       "final_distance_m": 0.02,
-      "return_start_distance_m": 12.944,
-      "minimum_clearance_m": 0.599,
+      "return_start_distance_m": 2.974,
+      "minimum_clearance_m": 0.575,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6592,15 +7417,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 475,
+      "arrival_025m": true,
+      "stopped_step": 497,
       "final_position_m": {
-        "x": -0.001,
-        "y": 0.018
+        "x": 0.022,
+        "y": 0.01
       },
-      "final_heading_rad": -1.633,
-      "final_distance_m": 0.018,
-      "return_start_distance_m": 12.909,
-      "minimum_clearance_m": 0.592,
+      "estimated_position_m": {
+        "x": 0.022,
+        "y": 0.01
+      },
+      "final_heading_rad": -2.683,
+      "final_distance_m": 0.024,
+      "return_start_distance_m": 5.424,
+      "minimum_clearance_m": 0.593,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6632,15 +7462,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 382,
+      "arrival_025m": true,
+      "stopped_step": 346,
       "final_position_m": {
-        "x": 0.024,
-        "y": -0.014
+        "x": 0.036,
+        "y": -0.007
       },
-      "final_heading_rad": 2.683,
-      "final_distance_m": 0.028,
-      "return_start_distance_m": 13.989,
-      "minimum_clearance_m": 0.618,
+      "estimated_position_m": {
+        "x": 0.036,
+        "y": -0.007
+      },
+      "final_heading_rad": 3.0,
+      "final_distance_m": 0.036,
+      "return_start_distance_m": 10.898,
+      "minimum_clearance_m": 0.554,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6662,8 +7497,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -6697,15 +7537,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 377,
+      "arrival_025m": true,
+      "stopped_step": 292,
       "final_position_m": {
-        "x": 0.03,
+        "x": 0.041,
         "y": 0.017
       },
-      "final_heading_rad": -2.383,
-      "final_distance_m": 0.035,
-      "return_start_distance_m": 13.718,
-      "minimum_clearance_m": 0.594,
+      "estimated_position_m": {
+        "x": 0.041,
+        "y": 0.017
+      },
+      "final_heading_rad": -2.85,
+      "final_distance_m": 0.045,
+      "return_start_distance_m": 6.2,
+      "minimum_clearance_m": 0.572,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6747,15 +7592,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 383,
+      "arrival_025m": true,
+      "stopped_step": 367,
       "final_position_m": {
-        "x": 0.015,
-        "y": -0.011
+        "x": 0.017,
+        "y": -0.014
       },
-      "final_heading_rad": 2.683,
-      "final_distance_m": 0.019,
-      "return_start_distance_m": 14.093,
-      "minimum_clearance_m": 0.608,
+      "estimated_position_m": {
+        "x": 0.017,
+        "y": -0.014
+      },
+      "final_heading_rad": 2.7,
+      "final_distance_m": 0.022,
+      "return_start_distance_m": 4.097,
+      "minimum_clearance_m": 0.412,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6792,15 +7642,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 523,
+      "arrival_025m": true,
+      "stopped_step": 265,
       "final_position_m": {
-        "x": 0.026,
-        "y": 0.001
+        "x": 0.033,
+        "y": -0.015
       },
-      "final_heading_rad": -2.983,
-      "final_distance_m": 0.026,
-      "return_start_distance_m": 12.638,
-      "minimum_clearance_m": 0.623,
+      "estimated_position_m": {
+        "x": 0.033,
+        "y": -0.015
+      },
+      "final_heading_rad": 2.7,
+      "final_distance_m": 0.036,
+      "return_start_distance_m": 3.296,
+      "minimum_clearance_m": 0.607,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6842,15 +7697,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 289,
+      "arrival_025m": true,
+      "stopped_step": 239,
       "final_position_m": {
-        "x": -0.033,
-        "y": 0.017
+        "x": 0.016,
+        "y": 0.027
       },
-      "final_heading_rad": -0.433,
-      "final_distance_m": 0.037,
-      "return_start_distance_m": 7.65,
-      "minimum_clearance_m": 0.612,
+      "estimated_position_m": {
+        "x": 0.016,
+        "y": 0.027
+      },
+      "final_heading_rad": -2.233,
+      "final_distance_m": 0.032,
+      "return_start_distance_m": 2.262,
+      "minimum_clearance_m": 0.547,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6882,15 +7742,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 373,
+      "arrival_025m": true,
+      "stopped_step": 344,
       "final_position_m": {
-        "x": 0.021,
-        "y": -0.009
+        "x": 0.042,
+        "y": -0.007
       },
-      "final_heading_rad": 2.683,
-      "final_distance_m": 0.023,
-      "return_start_distance_m": 13.445,
-      "minimum_clearance_m": 0.59,
+      "estimated_position_m": {
+        "x": 0.042,
+        "y": -0.007
+      },
+      "final_heading_rad": -3.133,
+      "final_distance_m": 0.042,
+      "return_start_distance_m": 10.674,
+      "minimum_clearance_m": 0.483,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -6922,8 +7787,13 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -6952,15 +7822,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 420,
+      "arrival_025m": true,
+      "stopped_step": 594,
       "final_position_m": {
-        "x": 0.009,
-        "y": 0.015
+        "x": 0.015,
+        "y": -0.018
       },
-      "final_heading_rad": -2.233,
-      "final_distance_m": 0.017,
-      "return_start_distance_m": 13.108,
-      "minimum_clearance_m": 0.581,
+      "estimated_position_m": {
+        "x": 0.015,
+        "y": -0.018
+      },
+      "final_heading_rad": 2.383,
+      "final_distance_m": 0.024,
+      "return_start_distance_m": 7.567,
+      "minimum_clearance_m": 0.453,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -7002,14 +7877,19 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 318,
+      "arrival_025m": true,
+      "stopped_step": 274,
       "final_position_m": {
-        "x": -0.032,
-        "y": 0.016
+        "x": -0.021,
+        "y": 0.042
       },
-      "final_heading_rad": -0.583,
-      "final_distance_m": 0.036,
-      "return_start_distance_m": 9.794,
+      "estimated_position_m": {
+        "x": -0.021,
+        "y": 0.042
+      },
+      "final_heading_rad": -1.183,
+      "final_distance_m": 0.047,
+      "return_start_distance_m": 2.603,
       "minimum_clearance_m": 0.31,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
@@ -7032,15 +7912,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 511,
+      "arrival_025m": true,
+      "stopped_step": 523,
       "final_position_m": {
-        "x": 0.024,
-        "y": -0.0
+        "x": 0.038,
+        "y": -0.002
+      },
+      "estimated_position_m": {
+        "x": 0.038,
+        "y": -0.002
       },
       "final_heading_rad": -3.133,
-      "final_distance_m": 0.024,
-      "return_start_distance_m": 12.589,
-      "minimum_clearance_m": 0.579,
+      "final_distance_m": 0.038,
+      "return_start_distance_m": 3.014,
+      "minimum_clearance_m": 0.473,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -7082,15 +7967,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 240,
+      "arrival_025m": true,
+      "stopped_step": 352,
       "final_position_m": {
-        "x": -0.011,
-        "y": 0.028
+        "x": 0.024,
+        "y": 0.024
       },
-      "final_heading_rad": -1.033,
-      "final_distance_m": 0.03,
-      "return_start_distance_m": 4.604,
-      "minimum_clearance_m": 0.563,
+      "estimated_position_m": {
+        "x": 0.024,
+        "y": 0.024
+      },
+      "final_heading_rad": -2.55,
+      "final_distance_m": 0.034,
+      "return_start_distance_m": 9.01,
+      "minimum_clearance_m": 0.463,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -7117,15 +8007,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 308,
+      "arrival_025m": true,
+      "stopped_step": 313,
       "final_position_m": {
-        "x": -0.026,
-        "y": -0.042
+        "x": 0.029,
+        "y": -0.028
       },
-      "final_heading_rad": 1.033,
-      "final_distance_m": 0.05,
-      "return_start_distance_m": 8.991,
-      "minimum_clearance_m": 0.593,
+      "estimated_position_m": {
+        "x": 0.029,
+        "y": -0.028
+      },
+      "final_heading_rad": 2.4,
+      "final_distance_m": 0.04,
+      "return_start_distance_m": 2.741,
+      "minimum_clearance_m": 0.4,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -7147,15 +8042,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 383,
+      "arrival_025m": true,
+      "stopped_step": 353,
       "final_position_m": {
-        "x": 0.027,
-        "y": -0.018
+        "x": 0.047,
+        "y": -0.017
       },
-      "final_heading_rad": 2.683,
-      "final_distance_m": 0.032,
-      "return_start_distance_m": 14.108,
-      "minimum_clearance_m": 0.615,
+      "estimated_position_m": {
+        "x": 0.047,
+        "y": -0.017
+      },
+      "final_heading_rad": 2.85,
+      "final_distance_m": 0.05,
+      "return_start_distance_m": 10.889,
+      "minimum_clearance_m": 0.52,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -7177,8 +8077,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -7227,15 +8132,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 362,
+      "arrival_025m": true,
+      "stopped_step": 614,
       "final_position_m": {
-        "x": -0.011,
-        "y": 0.042
+        "x": 0.008,
+        "y": -0.019
       },
-      "final_heading_rad": -1.333,
-      "final_distance_m": 0.043,
-      "return_start_distance_m": 12.648,
-      "minimum_clearance_m": 0.601,
+      "estimated_position_m": {
+        "x": 0.008,
+        "y": -0.019
+      },
+      "final_heading_rad": 1.933,
+      "final_distance_m": 0.021,
+      "return_start_distance_m": 2.153,
+      "minimum_clearance_m": 0.504,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -7267,15 +8177,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 387,
+      "arrival_025m": true,
+      "stopped_step": 384,
       "final_position_m": {
-        "x": 0.036,
+        "x": 0.025,
         "y": -0.004
       },
-      "final_heading_rad": 2.983,
-      "final_distance_m": 0.036,
-      "return_start_distance_m": 14.403,
-      "minimum_clearance_m": 0.64,
+      "estimated_position_m": {
+        "x": 0.025,
+        "y": -0.004
+      },
+      "final_heading_rad": 3.0,
+      "final_distance_m": 0.025,
+      "return_start_distance_m": 13.643,
+      "minimum_clearance_m": 0.586,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -7307,8 +8222,13 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -7352,8 +8272,13 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -7382,8 +8307,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -7431,19 +8361,24 @@
       ],
       "obstacle_count": 6,
       "collision_steps": 0,
-      "arrival": false,
-      "arrival_step": null,
+      "arrival": true,
+      "arrival_025m": true,
+      "stopped_step": 375,
       "final_position_m": {
-        "x": 1.341,
-        "y": 0.949
+        "x": -0.023,
+        "y": 0.022
       },
-      "final_heading_rad": -0.966,
-      "final_distance_m": 1.642,
-      "return_start_distance_m": 13.525,
+      "estimated_position_m": {
+        "x": -0.023,
+        "y": 0.022
+      },
+      "final_heading_rad": -0.75,
+      "final_distance_m": 0.032,
+      "return_start_distance_m": 2.246,
       "minimum_clearance_m": 0.157,
       "final_mode": "RETURN_HOME",
-      "avoiding_obstacle": true,
-      "avoidance_steps": 13
+      "avoiding_obstacle": false,
+      "avoidance_steps": 0
     },
     {
       "name": "Seed 2026 - Generated 08",
@@ -7477,8 +8412,13 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -7522,15 +8462,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 298,
+      "arrival_025m": true,
+      "stopped_step": 211,
       "final_position_m": {
-        "x": -0.012,
-        "y": 0.017
+        "x": 0.015,
+        "y": 0.019
       },
-      "final_heading_rad": -0.883,
-      "final_distance_m": 0.021,
-      "return_start_distance_m": 8.337,
-      "minimum_clearance_m": 0.547,
+      "estimated_position_m": {
+        "x": 0.015,
+        "y": 0.019
+      },
+      "final_heading_rad": -2.083,
+      "final_distance_m": 0.024,
+      "return_start_distance_m": 2.491,
+      "minimum_clearance_m": 0.525,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -7552,15 +8497,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 294,
+      "arrival_025m": true,
+      "stopped_step": 537,
       "final_position_m": {
-        "x": -0.002,
-        "y": 0.021
+        "x": 0.029,
+        "y": -0.009
       },
-      "final_heading_rad": -1.333,
-      "final_distance_m": 0.021,
-      "return_start_distance_m": 8.223,
-      "minimum_clearance_m": 0.57,
+      "estimated_position_m": {
+        "x": 0.029,
+        "y": -0.009
+      },
+      "final_heading_rad": 2.683,
+      "final_distance_m": 0.031,
+      "return_start_distance_m": 7.298,
+      "minimum_clearance_m": 0.416,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -7602,15 +8552,20 @@
       "obstacle_count": 6,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 366,
+      "arrival_025m": true,
+      "stopped_step": 251,
       "final_position_m": {
-        "x": -0.0,
-        "y": 0.017
+        "x": -0.001,
+        "y": 0.018
       },
-      "final_heading_rad": -1.633,
-      "final_distance_m": 0.017,
-      "return_start_distance_m": 12.952,
-      "minimum_clearance_m": 0.608,
+      "estimated_position_m": {
+        "x": -0.001,
+        "y": 0.018
+      },
+      "final_heading_rad": -1.483,
+      "final_distance_m": 0.018,
+      "return_start_distance_m": 2.757,
+      "minimum_clearance_m": 0.512,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -7637,15 +8592,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 369,
+      "arrival_025m": true,
+      "stopped_step": 652,
       "final_position_m": {
-        "x": 0.008,
-        "y": -0.015
+        "x": 0.024,
+        "y": 0.038
       },
-      "final_heading_rad": 2.083,
-      "final_distance_m": 0.017,
-      "return_start_distance_m": 13.154,
-      "minimum_clearance_m": 0.662,
+      "estimated_position_m": {
+        "x": 0.024,
+        "y": 0.038
+      },
+      "final_heading_rad": -2.083,
+      "final_distance_m": 0.045,
+      "return_start_distance_m": 7.193,
+      "minimum_clearance_m": 0.445,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -7667,8 +8627,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -7712,15 +8677,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 296,
+      "arrival_025m": true,
+      "stopped_step": 208,
       "final_position_m": {
-        "x": -0.048,
-        "y": -0.011
+        "x": 0.023,
+        "y": 0.019
       },
-      "final_heading_rad": 0.017,
-      "final_distance_m": 0.049,
-      "return_start_distance_m": 8.224,
-      "minimum_clearance_m": 0.593,
+      "estimated_position_m": {
+        "x": 0.023,
+        "y": 0.019
+      },
+      "final_heading_rad": -2.516,
+      "final_distance_m": 0.03,
+      "return_start_distance_m": 2.214,
+      "minimum_clearance_m": 0.562,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -7757,15 +8727,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 440,
+      "arrival_025m": true,
+      "stopped_step": 347,
       "final_position_m": {
-        "x": 0.034,
-        "y": 0.012
+        "x": 0.019,
+        "y": 0.005
       },
-      "final_heading_rad": -2.683,
-      "final_distance_m": 0.036,
-      "return_start_distance_m": 13.827,
-      "minimum_clearance_m": 0.614,
+      "estimated_position_m": {
+        "x": 0.019,
+        "y": 0.005
+      },
+      "final_heading_rad": -3.0,
+      "final_distance_m": 0.02,
+      "return_start_distance_m": 11.48,
+      "minimum_clearance_m": 0.568,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -7802,15 +8777,20 @@
       "obstacle_count": 5,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 387,
+      "arrival_025m": true,
+      "stopped_step": 369,
       "final_position_m": {
-        "x": 0.031,
-        "y": -0.006
+        "x": 0.021,
+        "y": -0.003
       },
-      "final_heading_rad": 2.983,
-      "final_distance_m": 0.031,
-      "return_start_distance_m": 14.345,
-      "minimum_clearance_m": 0.598,
+      "estimated_position_m": {
+        "x": 0.021,
+        "y": -0.003
+      },
+      "final_heading_rad": 3.0,
+      "final_distance_m": 0.021,
+      "return_start_distance_m": 13.063,
+      "minimum_clearance_m": 0.553,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -7832,8 +8812,13 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 395,
+      "arrival_025m": true,
+      "stopped_step": 396,
       "final_position_m": {
+        "x": 0.029,
+        "y": 0.006
+      },
+      "estimated_position_m": {
         "x": 0.029,
         "y": 0.006
       },
@@ -7862,15 +8847,20 @@
       "obstacle_count": 2,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 366,
+      "arrival_025m": true,
+      "stopped_step": 519,
       "final_position_m": {
-        "x": 0.011,
-        "y": 0.028
+        "x": 0.022,
+        "y": -0.019
       },
-      "final_heading_rad": -1.933,
-      "final_distance_m": 0.03,
-      "return_start_distance_m": 12.911,
-      "minimum_clearance_m": 0.586,
+      "estimated_position_m": {
+        "x": 0.022,
+        "y": -0.019
+      },
+      "final_heading_rad": 2.383,
+      "final_distance_m": 0.029,
+      "return_start_distance_m": 6.688,
+      "minimum_clearance_m": 0.44,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -7902,15 +8892,20 @@
       "obstacle_count": 4,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 368,
+      "arrival_025m": true,
+      "stopped_step": 268,
       "final_position_m": {
-        "x": -0.01,
-        "y": 0.035
+        "x": -0.02,
+        "y": 0.028
       },
-      "final_heading_rad": -1.333,
-      "final_distance_m": 0.036,
-      "return_start_distance_m": 13.08,
-      "minimum_clearance_m": 0.613,
+      "estimated_position_m": {
+        "x": -0.02,
+        "y": 0.028
+      },
+      "final_heading_rad": -1.033,
+      "final_distance_m": 0.035,
+      "return_start_distance_m": 2.068,
+      "minimum_clearance_m": 0.521,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
@@ -7937,15 +8932,20 @@
       "obstacle_count": 3,
       "collision_steps": 0,
       "arrival": true,
-      "arrival_step": 382,
+      "arrival_025m": true,
+      "stopped_step": 221,
       "final_position_m": {
-        "x": 0.018,
-        "y": -0.012
+        "x": 0.02,
+        "y": -0.018
       },
-      "final_heading_rad": 2.533,
-      "final_distance_m": 0.022,
-      "return_start_distance_m": 13.995,
-      "minimum_clearance_m": 0.632,
+      "estimated_position_m": {
+        "x": 0.02,
+        "y": -0.018
+      },
+      "final_heading_rad": 2.683,
+      "final_distance_m": 0.027,
+      "return_start_distance_m": 2.853,
+      "minimum_clearance_m": 0.49,
       "final_mode": "RETURN_HOME",
       "avoiding_obstacle": false,
       "avoidance_steps": 0
