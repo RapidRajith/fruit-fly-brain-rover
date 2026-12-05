@@ -1,0 +1,72 @@
+{
+  "benchmark_25": {
+    "Baseline-GT": {
+      "total": 25,
+      "success_005m": 24,
+      "success_005m_pct": 96.0,
+      "success_025m": 24,
+      "success_025m_pct": 96.0,
+      "collision_scenarios": 0,
+      "median_error_m": 0.03,
+      "iqr_error_m": 0.013,
+      "max_error_m": 1.564
+    },
+    "Estimated-Clean": {
+      "total": 25,
+      "success_005m": 24,
+      "success_005m_pct": 96.0,
+      "success_025m": 24,
+      "success_025m_pct": 96.0,
+      "collision_scenarios": 0,
+      "median_error_m": 0.03,
+      "iqr_error_m": 0.013,
+      "max_error_m": 1.564
+    },
+    "Estimated-Noisy": {
+      "total": 25,
+      "success_005m": 0,
+      "success_005m_pct": 0.0,
+      "success_025m": 6,
+      "success_025m_pct": 24.0,
+      "collision_scenarios": 0,
+      "median_error_m": 0.563,
+      "iqr_error_m": 0.986,
+      "max_error_m": 4.653
+    }
+  },
+  "stress_200": {
+    "Baseline-GT": {
+      "total": 200,
+      "success_005m": 194,
+      "success_005m_pct": 97.0,
+      "success_025m": 194,
+      "success_025m_pct": 97.0,
+      "collision_scenarios": 0,
+      "median_error_m": 0.03,
+      "iqr_error_m": 0.014,
+      "max_error_m": 4.513
+    },
+    "Estimated-Clean": {
+      "total": 200,
+      "success_005m": 194,
+      "success_005m_pct": 97.0,
+      "success_025m": 194,
+      "success_025m_pct": 97.0,
+      "collision_scenarios": 0,
+      "median_error_m": 0.03,
+      "iqr_error_m": 0.014,
+      "max_error_m": 4.513
+    },
+    "Estimated-Noisy": {
+      "total": 200,
+      "success_005m": 0,
+      "success_005m_pct": 0.0,
+      "success_025m": 37,
+      "success_025m_pct": 18.5,
+      "collision_scenarios": 0,
+      "median_error_m": 0.768,
+      "iqr_error_m": 1.263,
+      "max_error_m": 4.653
+    }
+  }
+}
