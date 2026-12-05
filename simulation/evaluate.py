@@ -1,5 +1,4 @@
-﻿
-import json
+﻿import json
 import math
 import random
 from pathlib import Path
@@ -13,6 +12,7 @@ RETURN_STEP = 150
 MAX_STEPS = 750
 DT = 0.1
 HOME_RADIUS = 0.05
+PHYSICAL_HOME_RADIUS = 0.25
 RANDOM_SEED = 42
 
 DEBUG_SCENARIOS = {
@@ -87,15 +87,30 @@ def point_segment_distance(px, py, ax, ay, bx, by):
     return math.hypot(px - closest_x, py - closest_y)
 
 
-def run_scenario(name, obstacles):
-    """Run a scenario and collect performance and debug metrics."""
+def run_scenario(
+    name,
+    obstacles,
+    *,
+    use_ground_truth: bool = False,
+    gyro_bias: float = 0.0,
+    gyro_noise_std: float = 0.0,
+    speed_noise_std: float = 0.0,
+    seed: int = RANDOM_SEED,
+):
+    """Run a scenario and collect ground-truth evaluator metrics."""
     world = World(obstacles=obstacles)
-    rover = Rover()
+    rover = Rover(
+        use_ground_truth=use_ground_truth,
+        gyro_bias=gyro_bias,
+        gyro_noise_std=gyro_noise_std,
+        speed_noise_std=speed_noise_std,
+        seed=seed,
+    )
 
     collision_steps = 0
     minimum_clearance = float("inf")
     return_start_distance = None
-    arrival_step = None
+    stopped_step = None
 
     for step in range(MAX_STEPS):
         if step == RETURN_STEP:
@@ -104,9 +119,8 @@ def run_scenario(name, obstacles):
 
         old_x, old_y = rover.x, rover.y
 
-        rover.step(world, dt=DT)
+        _, cmd = rover.step(world, dt=DT)
 
-        # Trace rover behavior during the return phase.
         if (
             name in DEBUG_SCENARIOS
             and step >= RETURN_STEP
@@ -114,42 +128,37 @@ def run_scenario(name, obstacles):
         ):
             print(
                 f"TRACE | {name} | step={step} | "
-                f"position=({rover.x:.3f}, {rover.y:.3f}) | "
-                f"distance_home={math.hypot(rover.x, rover.y):.3f} m | "
-                f"heading={rover.heading:.3f} rad | "
-                f"avoiding={rover.avoiding_obstacle} | "
-                f"avoidance_steps={rover.avoidance_steps}"
+                f"true_pos=({rover.x:.3f}, {rover.y:.3f}) | "
+                f"est_pos=({rover.home_vector.x:.3f}, {rover.home_vector.y:.3f}) | "
+                f"true_home={math.hypot(rover.x, rover.y):.3f} m"
             )
 
-        # Check the entire movement segment for obstacle collisions.
         step_collision = False
-
         for ox, oy, radius in obstacles:
             center_distance = point_segment_distance(
                 ox, oy, old_x, old_y, rover.x, rover.y
             )
-
-            clearance = (
-                center_distance - radius - ROVER_RADIUS
-            )
-
-            minimum_clearance = min(
-                minimum_clearance, clearance
-            )
-
+            clearance = center_distance - radius - ROVER_RADIUS
+            minimum_clearance = min(minimum_clearance, clearance)
             if clearance < 0:
                 step_collision = True
 
         if step_collision:
             collision_steps += 1
 
-        distance_home = math.hypot(rover.x, rover.y)
-
-        if step >= RETURN_STEP and distance_home <= HOME_RADIUS:
-            arrival_step = step + 1
+        # Rover declared arrival (stopped in RETURN_HOME mode)
+        if (
+            step >= RETURN_STEP
+            and rover.mode == "RETURN_HOME"
+            and cmd.speed == 0.0
+            and cmd.turn_rate == 0.0
+        ):
+            stopped_step = step + 1
             break
 
     final_distance = math.hypot(rover.x, rover.y)
+    arrived_005 = final_distance <= HOME_RADIUS
+    arrived_025 = final_distance <= PHYSICAL_HOME_RADIUS
 
     if minimum_clearance == float("inf"):
         minimum_clearance = None
@@ -157,20 +166,21 @@ def run_scenario(name, obstacles):
     return {
         "name": name,
         "obstacles": [
-            {
-                "x": ox,
-                "y": oy,
-                "radius": radius,
-            }
+            {"x": ox, "y": oy, "radius": radius}
             for ox, oy, radius in obstacles
         ],
         "obstacle_count": len(obstacles),
         "collision_steps": collision_steps,
-        "arrival": arrival_step is not None,
-        "arrival_step": arrival_step,
+        "arrival": arrived_005,
+        "arrival_025m": arrived_025,
+        "stopped_step": stopped_step,
         "final_position_m": {
             "x": round(rover.x, 3),
             "y": round(rover.y, 3),
+        },
+        "estimated_position_m": {
+            "x": round(rover.home_vector.x, 3),
+            "y": round(rover.home_vector.y, 3),
         },
         "final_heading_rad": round(rover.heading, 3),
         "final_distance_m": round(final_distance, 3),
@@ -185,56 +195,9 @@ def run_scenario(name, obstacles):
             else None
         ),
         "final_mode": str(rover.mode),
-        "avoiding_obstacle": getattr(
-            rover, "avoiding_obstacle", None
-        ),
-        "avoidance_steps": getattr(
-            rover, "avoidance_steps", None
-        ),
+        "avoiding_obstacle": getattr(rover, "avoiding_obstacle", None),
+        "avoidance_steps": getattr(rover, "avoidance_steps", None),
     }
-
-
-def print_failed_diagnostics(failed_results):
-    """Print layouts and final controller state for failed scenarios."""
-    print("\n=== FAILED SCENARIO DIAGNOSTICS ===")
-
-    if not failed_results:
-        print("No failed scenarios.")
-        return
-
-    for result in failed_results:
-        print(f"\n{result['name']}:")
-        print(f"  Arrival: {result['arrival']}")
-        print(
-            f"  Final distance: "
-            f"{result['final_distance_m']:.3f} m"
-        )
-        print(f"  Final position: {result['final_position_m']}")
-        print(
-            f"  Final heading: "
-            f"{result['final_heading_rad']:.3f} rad"
-        )
-        print(f"  Final mode: {result['final_mode']}")
-        print(
-            f"  Avoiding obstacle: "
-            f"{result['avoiding_obstacle']}"
-        )
-        print(
-            f"  Avoidance steps: "
-            f"{result['avoidance_steps']}"
-        )
-        print(f"  Collision steps: {result['collision_steps']}")
-        print("  Obstacles (x, y, radius):")
-
-        if not result["obstacles"]:
-            print("    None")
-        else:
-            for obstacle in result["obstacles"]:
-                print(
-                    f"    ({obstacle['x']}, "
-                    f"{obstacle['y']}, "
-                    f"{obstacle['radius']})"
-                )
 
 
 def main():
@@ -242,119 +205,24 @@ def main():
     all_scenarios.update(generate_extra_scenarios())
 
     results = []
-
-    print("\n=== FRUIT FLY BRAIN ROVER ROBUSTNESS EVALUATION ===")
-    print(f"Scenarios: {len(all_scenarios)}")
-    print(f"Random seed: {RANDOM_SEED}")
-    print(f"Maximum steps per scenario: {MAX_STEPS}")
-    print(f"Return begins at step: {RETURN_STEP}")
-    print(f"Home acceptance radius: {HOME_RADIUS} m\n")
-
     for name, obstacles in all_scenarios.items():
-        result = run_scenario(name, obstacles)
+        result = run_scenario(name, obstacles, use_ground_truth=False)
         results.append(result)
 
-        status = (
-            "PASS"
-            if result["arrival"] and result["collision_steps"] == 0
-            else "FAIL"
-        )
-
-        print(
-            f"{status} | {result['name']} | "
-            f"Obstacles={result['obstacle_count']} | "
-            f"Collisions={result['collision_steps']} | "
-            f"Home={'YES' if result['arrival'] else 'NO'} | "
-            f"Final distance={result['final_distance_m']:.2f} m | "
-            f"Clearance={result['minimum_clearance_m']}"
-        )
-
-        if name in DEBUG_SCENARIOS:
-            print(f"\n--- DEBUG: {name} ---")
-            print(f"Final position: {result['final_position_m']}")
-            print(f"Final heading: {result['final_heading_rad']} rad")
-            print(f"Final mode: {result['final_mode']}")
-            print(
-                f"Avoiding obstacle: "
-                f"{result['avoiding_obstacle']}"
-            )
-            print(
-                f"Avoidance steps: {result['avoidance_steps']}"
-            )
-            print(
-                f"Final distance: "
-                f"{result['final_distance_m']} m\n"
-            )
-
     total = len(results)
+    arrivals_005 = sum(r["arrival"] for r in results)
+    arrivals_025 = sum(r["arrival_025m"] for r in results)
+    collision_scenarios = sum(r["collision_steps"] > 0 for r in results)
 
-    arrivals = sum(
-        result["arrival"] for result in results
-    )
-
-    collision_scenarios = sum(
-        result["collision_steps"] > 0
-        for result in results
-    )
-
-    total_collision_steps = sum(
-        result["collision_steps"] for result in results
-    )
-
-    fully_passed = sum(
-        result["arrival"] and result["collision_steps"] == 0
-        for result in results
-    )
-
-    arrival_rate = (
-        100.0 * arrivals / total if total else 0.0
-    )
-    pass_rate = (
-        100.0 * fully_passed / total if total else 0.0
-    )
-
-    failed_results = [
-        result
-        for result in results
-        if not result["arrival"] or result["collision_steps"] > 0
-    ]
-
-    summary = {
-        "seed": RANDOM_SEED,
-        "scenario_count": total,
-        "return_step": RETURN_STEP,
-        "max_steps": MAX_STEPS,
-        "time_step_seconds": DT,
-        "home_radius_m": HOME_RADIUS,
-        "rover_radius_m": ROVER_RADIUS,
-        "home_arrivals": arrivals,
-        "home_arrival_rate_percent": round(arrival_rate, 2),
-        "fully_passed_scenarios": fully_passed,
-        "pass_rate_percent": round(pass_rate, 2),
-        "scenarios_with_collision": collision_scenarios,
-        "total_collision_steps": total_collision_steps,
-        "failed_scenario_names": [
-            result["name"] for result in failed_results
-        ],
-        "results": results,
-    }
-
-    print("\n=== SUMMARY ===")
-    print(f"Home arrivals: {arrivals}/{total} ({arrival_rate:.1f}%)")
-    print(f"Fully passed: {fully_passed}/{total} ({pass_rate:.1f}%)")
+    print("\n=== ESTIMATED-STATE BENCHMARK (NOISE OFF) ===")
+    print(f"Scenarios: {total}")
+    print(f"Arrivals (<= 0.05 m): {arrivals_005}/{total} ({100.0 * arrivals_005 / total:.1f}%)")
+    print(f"Arrivals (<= 0.25 m): {arrivals_025}/{total} ({100.0 * arrivals_025 / total:.1f}%)")
     print(f"Scenarios with collisions: {collision_scenarios}")
-    print(f"Total collision steps: {total_collision_steps}")
-
-    print_failed_diagnostics(failed_results)
 
     output_path = Path("docs") / "evaluation_results.json"
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(
-        json.dumps(summary, indent=2),
-        encoding="utf-8",
-    )
-
-    print(f"\nDetailed results saved to: {output_path}")
+    output_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":
