@@ -1,0 +1,1 @@
+"""Reproducible thesis experiments (E0–E6)."""
