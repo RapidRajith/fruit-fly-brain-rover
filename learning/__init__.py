@@ -1,5 +1,10 @@
 """Learning package: Layer C visual familiarity & Layer D Mushroom Body."""
 
+from learning.connectome_reflex import (
+    ConnectomeReflex,
+    ConnectomeReflexConfig,
+    ConnectomeReflexState,
+)
 from learning.dopamine import (
     DopamineConfig,
     DopamineModulator,
@@ -16,6 +21,9 @@ from learning.kenyon import KenyonCellLayer, KenyonConfig, KenyonState
 from learning.mbon import MBExploreBias, MBONConfig, MBONReadout
 
 __all__ = [
+    "ConnectomeReflex",
+    "ConnectomeReflexConfig",
+    "ConnectomeReflexState",
     "FamiliarityConfig",
     "VisualFamiliarityController",
     "VisualResetResult",

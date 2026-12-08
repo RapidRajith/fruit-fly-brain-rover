@@ -11,6 +11,7 @@ from perception.snapshots import (
     align_ommatidia_view,
     view_similarity,
 )
+from tests.perception.test_ommatidia import _gaussian_blur_2d
 
 
 def _render_arena_landmarks(
@@ -167,3 +168,49 @@ def test_snapshots_has_no_metric_optimiser_or_ground_truth_imports():
             mod = node.module or ""
             for bad in forbidden_modules:
                 assert not mod.startswith(bad)
+
+
+def test_snapshots_tolerate_blur_noise_lighting_and_dropped_frames():
+    """§10 mitigation: SnapshotGraph preserves state on None drops and matches degraded revisits."""
+    enc = OmmatidiaEncoder()
+    graph = SnapshotGraph(SnapshotConfig(novelty_threshold=0.05, max_nodes=100))
+    rng = np.random.default_rng(55)
+
+    waypoints = (
+        [(i * 0.25, 0.0, 0.0) for i in range(6)]
+        + [(1.5, i * 0.25, math.pi / 2.0) for i in range(6)]
+        + [(1.5 - i * 0.25, 1.5, math.pi) for i in range(6)]
+        + [(0.0, 1.5 - i * 0.25, -math.pi / 2.0) for i in range(6)]
+    )
+
+    for idx, (x, y, h) in enumerate(waypoints):
+        omm = enc.encode(_render_arena_landmarks(x, y, h), t_ms=idx * 100)
+        graph.step(omm, est_heading_rad=h, cpu4_vector=(x, y))
+
+    nodes_lap1 = graph.node_count
+    prev_active = graph.active_node_id
+
+    # Dropped frame must preserve active_node_id without altering node count
+    drop_match = graph.step(None, est_heading_rad=0.0, cpu4_vector=(0.0, 0.0))
+    assert not drop_match.stored_new_node
+    assert drop_match.active_node_id == prev_active
+    assert graph.node_count == nodes_lap1
+
+    # Revisit loop under blur + readout noise + illumination shift
+    reused = 0
+    for idx, (x, y, h) in enumerate(waypoints):
+        raw = _render_arena_landmarks(x, y, h)
+        lit = np.clip(raw.astype(np.float64) * 0.7 + 20.0, 0, 255).astype(np.uint8)
+        blurred = _gaussian_blur_2d(lit, sigma=1.5)
+        noisy = np.clip(
+            blurred.astype(np.float64) + rng.normal(0.0, 5.0, blurred.shape),
+            0,
+            255,
+        ).astype(np.uint8)
+        omm = enc.encode(noisy, t_ms=(len(waypoints) + idx + 1) * 100)
+        match = graph.step(omm, est_heading_rad=h, cpu4_vector=(x, y))
+        if not match.stored_new_node and match.matched_node_id is not None:
+            reused += 1
+
+    assert reused >= int(0.75 * len(waypoints))
+    assert graph.node_count <= nodes_lap1 + 4

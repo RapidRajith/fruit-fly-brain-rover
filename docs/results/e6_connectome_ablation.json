@@ -1,0 +1,22 @@
+{
+  "DNp01-Intact": {
+    "n": 25,
+    "collisions": 0,
+    "collision_rate_pct": 0.0,
+    "escape_rate_pct": 100.0,
+    "min_clearance_median_m": 1.214,
+    "min_clearance_iqr_m": 0.549,
+    "trigger_distance_median_m": 1.214,
+    "trigger_distance_iqr_m": 0.549
+  },
+  "DNp01-Ablated": {
+    "n": 25,
+    "collisions": 25,
+    "collision_rate_pct": 100.0,
+    "escape_rate_pct": 0.0,
+    "min_clearance_median_m": 0.158,
+    "min_clearance_iqr_m": 0.016,
+    "trigger_distance_median_m": 0.0,
+    "trigger_distance_iqr_m": 0.0
+  }
+}
