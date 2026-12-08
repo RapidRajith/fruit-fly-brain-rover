@@ -6,6 +6,7 @@ import pytest
 
 from perception.flow import FlowConfig, OpticFlowEstimator
 from perception.ommatidia import OmmatidiaEncoder
+from tests.perception.test_ommatidia import _gaussian_blur_2d
 
 
 def _render_cylindrical_panorama_frame(
@@ -96,3 +97,45 @@ def test_flow_throughput_at_least_10_fps():
 
     fps = len(frames) / max(elapsed, 1e-9)
     assert fps >= 10.0, f"Pipeline throughput too slow: {fps:.1f} fps"
+
+
+@pytest.mark.parametrize("true_yaw_rate", [0.6, -0.6])
+def test_flow_under_blur_noise_illumination_and_frame_drops(true_yaw_rate: float):
+    """§10 mitigation: LK flow stays within <15% yaw error under blur, noise, lighting ramps, and None drops."""
+    fov = math.radians(60.0)
+    enc = OmmatidiaEncoder()
+    flow_est = OpticFlowEstimator(FlowConfig(method="lk", fov_rad=fov))
+    rng = np.random.default_rng(101)
+
+    dt = 0.1
+    errors = []
+    yaw = 0.0
+    for step in range(25):
+        t_ms = int(step * dt * 1000)
+        # Drop ~20% of frames as None (simulating camera packet drops at ~10 Hz)
+        if step in (3, 8, 14, 19):
+            assert enc.encode(None, t_ms=t_ms) is None
+            dropped_flow = flow_est.update(None)
+            assert not dropped_flow.valid
+            yaw += true_yaw_rate * dt
+            continue
+
+        raw = _render_cylindrical_panorama_frame(yaw, fov_rad=fov)
+        # Apply time-varying illumination ramp + blur + readout noise
+        gain = 0.6 + 0.6 * (step / 24.0)
+        lit = np.clip(raw.astype(np.float64) * gain + 12.0, 0, 255).astype(np.uint8)
+        blurred = _gaussian_blur_2d(lit, sigma=1.6)
+        noisy = np.clip(
+            blurred.astype(np.float64) + rng.normal(0.0, 5.0, blurred.shape),
+            0,
+            255,
+        ).astype(np.uint8)
+
+        omm = enc.encode(noisy, t_ms=t_ms)
+        est = flow_est.update(omm)
+        if est.valid:
+            errors.append(abs(est.yaw_rate_rad_s - true_yaw_rate) / abs(true_yaw_rate))
+        yaw += true_yaw_rate * dt
+
+    assert len(errors) >= 12
+    assert float(np.median(errors)) < 0.15

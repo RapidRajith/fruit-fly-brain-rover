@@ -7,6 +7,7 @@ import numpy as np
 from perception.flow import FlowConfig, OpticFlowEstimator
 from perception.looming import LoomingConfig, LoomingDetector, LoomingReflex
 from perception.ommatidia import OmmatidiaEncoder
+from tests.perception.test_ommatidia import _gaussian_blur_2d
 
 
 def _render_approaching_wall_frame(
@@ -161,3 +162,79 @@ def test_perception_has_no_ground_truth_imports():
                 assert not mod.startswith("simulation.world"), (
                     f"Ground-truth import in {py_file.name}: {mod}"
                 )
+
+
+def test_looming_fires_under_blur_noise_and_handles_dropped_frames():
+    """§10 mitigation: Looming still triggers pre-impact under blur, noise, and None frame drops."""
+    enc = OmmatidiaEncoder()
+    flow_est = OpticFlowEstimator(FlowConfig(method="lk"))
+    reflex = LoomingReflex(
+        detector=LoomingDetector(LoomingConfig(trigger_threshold=0.85, release_threshold=0.4)),
+        enabled=True,
+    )
+    rng = np.random.default_rng(33)
+
+    distance = 2.0
+    speed = 0.45
+    dt = 0.1
+    triggered_distance = None
+
+    for step in range(42):
+        t_ms = int(step * dt * 1000)
+        if step % 5 == 2:
+            # Dropped frame must not crash or falsely fire reflex
+            adv_drop = reflex.step(flow_est.update(enc.encode(None, t_ms=t_ms)), None)
+            assert not adv_drop.triggered
+            distance -= speed * dt
+            continue
+
+        raw = _render_approaching_wall_frame(distance)
+        blurred = _gaussian_blur_2d(raw, sigma=1.5)
+        noisy = np.clip(
+            blurred.astype(np.float64) + rng.normal(0.0, 5.0, blurred.shape),
+            0,
+            255,
+        ).astype(np.uint8)
+        omm = enc.encode(noisy, t_ms=t_ms)
+        flow = flow_est.update(omm)
+        adv = reflex.step(flow, omm)
+        if adv.triggered:
+            triggered_distance = distance
+            break
+        distance -= speed * dt
+
+    assert triggered_distance is not None
+    assert triggered_distance > 0.30
+
+
+def test_looming_clear_blurred_noisy_yaw_false_positives_under_5_percent():
+    """§10 mitigation: Blurred + noisy yaw rotation with lighting shifts & drops keeps FP < 5%."""
+    enc = OmmatidiaEncoder()
+    flow_est = OpticFlowEstimator(FlowConfig(method="lk"))
+    detector = LoomingDetector(LoomingConfig(trigger_threshold=0.9, release_threshold=0.4))
+    rng = np.random.default_rng(77)
+
+    false_positives = 0
+    total_steps = 100
+    yaw = 0.0
+
+    for step in range(total_steps):
+        if step % 7 == 3:
+            loom = detector.update(flow_est.update(None), None)
+        else:
+            raw = _render_clear_yaw_frame(yaw)
+            gain = 0.65 + 0.5 * math.sin(step * 0.1)
+            lit = np.clip(raw.astype(np.float64) * gain + 15.0, 0, 255).astype(np.uint8)
+            blurred = _gaussian_blur_2d(lit, sigma=1.6)
+            noisy = np.clip(
+                blurred.astype(np.float64) + rng.normal(0.0, 6.0, blurred.shape),
+                0,
+                255,
+            ).astype(np.uint8)
+            omm = enc.encode(noisy, t_ms=step * 100)
+            loom = detector.update(flow_est.update(omm), omm)
+        if loom.detected:
+            false_positives += 1
+        yaw += 0.6 * 0.1
+
+    assert (false_positives / total_steps) < 0.05
