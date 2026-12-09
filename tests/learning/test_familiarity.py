@@ -8,7 +8,9 @@ from learning.familiarity import (
     FamiliarityConfig,
     VisualFamiliarityController,
     apply_cpu4_reset,
+    apply_cx_visual_reset,
 )
+from navigation.cx import CentralComplex
 from navigation.home_vector import HomeVector
 from perception.ommatidia import OmmatidiaEncoder
 from perception.snapshots import SnapshotConfig, SnapshotGraph
@@ -154,3 +156,34 @@ def test_learning_has_no_ground_truth_imports():
             elif isinstance(node, ast.ImportFrom):
                 mod = node.module or ""
                 assert not mod.startswith("simulation.world")
+
+
+def test_p1_central_complex_visual_reset_integration():
+    """End-to-end integration: SnapshotGraph + VisualFamiliarityController -> P1 CentralComplex."""
+    enc = OmmatidiaEncoder()
+    graph = SnapshotGraph(SnapshotConfig(novelty_threshold=0.05))
+    cx = CentralComplex(initial_heading_rad=0.0)
+
+    # Record a snapshot at displacement (1.0, 0.0) facing heading 0.0
+    snap_omm = enc.encode(_render_arena_landmarks(1.0, 0.0, 0.0), t_ms=0)
+    graph.step(snap_omm, est_heading_rad=0.0, cpu4_vector=(1.0, 0.0))
+
+    # Simulate drifted CentralComplex at (1.8, 0.7) with +0.18 rad heading error
+    cx.blend_visual_reset(target_displacement_xy=(1.8, 0.7), weight=1.0, target_heading_rad=0.18)
+    ctrl = VisualFamiliarityController(
+        FamiliarityConfig(reset_threshold=0.90, blend_alpha=1.0, cooldown_steps=0)
+    )
+
+    # Rover is actually at (1.0, 0.0, 0.0); CX thinks heading is +0.18 -> offset is -0.175 rad
+    res = ctrl.evaluate(
+        snap_omm,
+        graph,
+        est_heading_rad=cx.decode().decoded_heading_rad,
+        current_cpu4=cx.decode().displacement_xy,
+    )
+    assert apply_cx_visual_reset(cx, res, apply_heading=True)
+
+    decoded = cx.decode()
+    assert math.isclose(decoded.displacement_xy[0], 1.0, abs_tol=1e-6)
+    assert math.isclose(decoded.displacement_xy[1], 0.0, abs_tol=1e-6)
+    assert abs(decoded.decoded_heading_rad) < 0.02
