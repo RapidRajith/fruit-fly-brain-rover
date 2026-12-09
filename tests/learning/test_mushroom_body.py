@@ -8,6 +8,7 @@ import numpy as np
 from learning.dopamine import DopamineConfig, DopamineModulator, MBStepLog
 from learning.kenyon import KenyonCellLayer, KenyonConfig
 from learning.mbon import MBONConfig, MBONReadout
+from navigation.mission import MissionConfig, MissionFSM, MissionState
 from perception.ommatidia import OmmatidiaEncoder
 
 
@@ -124,3 +125,42 @@ def test_learning_modules_have_no_ground_truth_imports():
             elif isinstance(node, ast.ImportFrom):
                 mod = node.module or ""
                 assert not mod.startswith("simulation.world")
+
+
+def test_p1_mission_fsm_and_explore_mbon_hook_integration():
+    """End-to-end integration: Ommatidia -> KC -> MBON -> MissionFSM/ExplorePolicy -> PAM/PPL1."""
+    enc = OmmatidiaEncoder()
+    kc = KenyonCellLayer(KenyonConfig(seed=33))
+    mbon = MBONReadout(MBONConfig(learning_enabled=True))
+    da = DopamineModulator(DopamineConfig(learning_rate=0.2))
+    fsm = MissionFSM(MissionConfig(target_cycles=1))
+
+    # Step 1-2: Explore with MBON bias hook; bumper triggers PPL1
+    omm_obs = enc.encode(_make_cue_frame(0.5, dark=True), t_ms=0)
+    bias1, kst1 = mbon.evaluate(omm_obs, kc)
+    out1 = fsm.step(
+        gyro_z=0.0, left_ticks=0, right_ticks=0, dt=0.1,
+        range_m=0.3, bumper=True, mbon_bias=bias1.turn_bias,
+    )
+    assert out1.state == MissionState.EXPLORE
+    log1 = da.step(kst1, mbon, bias1, bumper=True, t_ms=0)
+    assert log1.ppl1 > 0.0
+
+    # Step 2: Walk outbound ~1.5 m, then collect food -> transitions to HOME and triggers PAM
+    omm_food = enc.encode(_make_cue_frame(0.5, dark=False), t_ms=100)
+    bias2, kst2 = mbon.evaluate(omm_food, kc)
+    out2 = fsm.step(
+        gyro_z=0.0, left_ticks=150, right_ticks=150, dt=0.1,
+        range_m=2.0, bumper=False, food_detected=True, food_distance_m=0.1,
+        mbon_bias=bias2.turn_bias,
+    )
+    assert out2.food_collected_this_step
+    assert out2.state == MissionState.HOME
+    log2 = da.step(
+        kst2, mbon, bias2,
+        food_found=out2.food_collected_this_step,
+        arrived_home=out2.cycle_completed_this_step,
+        t_ms=100,
+    )
+    assert log2.pam > 0.0
+    assert log2.weight_delta_l2 > 0.0
