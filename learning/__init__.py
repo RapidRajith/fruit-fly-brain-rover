@@ -16,6 +16,7 @@ from learning.familiarity import (
     VisualFamiliarityController,
     VisualResetResult,
     apply_cpu4_reset,
+    apply_cx_visual_reset,
 )
 from learning.kenyon import KenyonCellLayer, KenyonConfig, KenyonState
 from learning.mbon import MBExploreBias, MBONConfig, MBONReadout
@@ -28,6 +29,7 @@ __all__ = [
     "VisualFamiliarityController",
     "VisualResetResult",
     "apply_cpu4_reset",
+    "apply_cx_visual_reset",
     "KenyonConfig",
     "KenyonState",
     "KenyonCellLayer",
