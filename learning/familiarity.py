@@ -14,6 +14,7 @@ from typing import Optional
 
 import numpy as np
 
+from navigation.cx import CentralComplex
 from navigation.heading import normalize_angle
 from navigation.home_vector import HomeVector
 from perception.ommatidia import OmmatidiaFrame
@@ -204,4 +205,31 @@ def apply_cpu4_reset(home_vector: HomeVector, result: VisualResetResult) -> bool
     if not result.should_reset or result.reset_cpu4_vector is None:
         return False
     home_vector.x, home_vector.y = result.reset_cpu4_vector
+    return True
+
+
+def apply_cx_visual_reset(
+    cx: CentralComplex,
+    result: VisualResetResult,
+    *,
+    apply_heading: bool = True,
+) -> bool:
+    """Apply a triggered VisualResetResult directly to P1's CentralComplex (EPG + CPU4)."""
+    if not result.should_reset or result.reset_cpu4_vector is None:
+        return False
+
+    target_heading: Optional[float] = None
+    if apply_heading and abs(result.estimated_heading_offset_rad) > 1e-9:
+        cur_heading = cx.decode().decoded_heading_rad
+        target_heading = normalize_angle(
+            cur_heading + result.estimated_heading_offset_rad
+        )
+
+    # result.reset_cpu4_vector is already blended by FamiliarityConfig.blend_alpha,
+    # so pass weight=1.0 to set CPU4 without double-attenuating.
+    cx.blend_visual_reset(
+        target_displacement_xy=result.reset_cpu4_vector,
+        weight=1.0,
+        target_heading_rad=target_heading,
+    )
     return True
